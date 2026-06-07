@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Web Design · UK web, plugin &amp; app development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+/* Page-specific styles for index.html */
+
+/* Two-column hero layout */
+.hero .shell{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(360px,.82fr);gap:56px;align-items:center}
+.hero-content{display:flex;flex-direction:column;gap:0;min-width:0}
+.hero-content .hero-badge{margin-bottom:24px}
+.hero-content h1{margin-bottom:24px;max-width:12.8ch}
+.hero-content .hero-sub{margin-top:0;margin-bottom:32px;max-width:62ch}
+.hero-content .hero-ctas{margin-top:0;margin-bottom:28px}
+.hero-content .hero-meta{margin-top:0}
+.hero-visual{min-width:0;position:relative}
+
+/* hero Lottie visual */
+.hero-lottie-frame{position:relative;min-height:520px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;display:flex;align-items:center;justify-content:center;padding:0}
+.hero-lottie{position:relative;z-index:1;width:min(100%,460px);aspect-ratio:1;display:block}
+.hero-lottie svg{display:block;width:100%;height:100%}
+
+@media(max-width:900px){
+
+  .hero .shell{grid-template-columns:1fr}
+  .hero-visual{display:block;max-width:560px;margin:8px auto 0}
+  .hero-lottie-frame{min-height:420px;padding:0}
+}
+@media(max-width:640px){
+  .hero-visual{max-width:100%;margin-top:2px}
+  .hero-lottie-frame{min-height:340px;border-radius:0;padding:0}
+}
+
+
+/* ======== LOGO BAR (marquee) ======== */
+.logobar{padding:36px 0 64px;text-align:center}
+.logobar-marquee{overflow:hidden;position:relative;mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%)}
+.logobar-track{display:flex;align-items:center;width:max-content;animation:logoMarquee 26s linear infinite}
+.logobar-track:hover{animation-play-state:paused}
+.logobar-row{display:flex;align-items:center;gap:64px;flex-shrink:0;padding-right:64px}
+.logobar-item{display:flex;align-items:center;justify-content:center;opacity:.72;transition:opacity .25s ease;flex-shrink:0}
+.logobar-item:hover{opacity:1}
+.logobar-item img{display:block;width:auto;object-fit:contain}
+.logobar-item .logo-dark{display:none}
+[data-theme="dark"] .logobar-item .logo-light{display:none}
+[data-theme="dark"] .logobar-item .logo-dark{display:block}
+.logobar-item.lh-tall img{height:52px}
+.logobar-item.lh-wide img{height:32px}
+.logobar-item.lh-xwide img{height:28px}
+.logobar-item.lh-newstead img{height:34px}
+.logobar-item.lh-logo023 img{height:34px}
+@keyframes logoMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.logobar-track{animation:none;transform:none}}
+
+/* Align homepage section headings with shared page typography */
+.section-head h2,
+.feat h2,
+.cta h2{font-family:var(--heading);font-weight:600;letter-spacing:-0.01em;line-height:1.2}
+.feat h2{font-size:clamp(26px,3.2vw,40px);max-width:22ch;margin-bottom:18px}
+/* ======== SERVICES GRID ======== */
+.services{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.svc{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;transition:all .22s ease;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.svc:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#D3CEC0}
+.svc.big{grid-column:span 3}
+.svc.med{grid-column:span 3}
+.svc.sm{grid-column:span 2}
+.svc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-weight:600;font-size:18px;font-family:var(--mono)}
+.svc-icon.blue{background:var(--brand-tint);color:var(--brand)}
+.svc-icon.amber{background:var(--amber-tint);color:#C48318}
+.svc-icon.green{background:#DDF2E8;color:#1E8D5E}
+.svc-icon.rose{background:#FFE0E0;color:#C64949}
+.svc-icon.purple{background:#ECE4FF;color:#6540C7}
+.svc-icon.slate{background:var(--bg-soft);color:var(--ink-dim)}
+.svc h3{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:10px}
+.svc p{font-size:14.5px;color:var(--ink-dim);line-height:1.55}
+.svc .more{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;color:var(--brand);transition:gap .18s ease}
+.svc:hover .more{gap:10px}
+.svc-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.svc-tag{font-size:11px;padding:3px 10px;border-radius:999px;background:var(--bg-soft);color:var(--ink-dim);font-weight:500}
+/* visual for big service card */
+.svc-visual{margin-top:20px;border-radius:12px;background:var(--bg-soft);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.svc-vchip{background:var(--bg-card);border-radius:8px;padding:10px 12px;font-size:12px;font-weight:500;display:flex;align-items:center;gap:8px;border:1px solid var(--line-soft)}
+.svc-vchip .v{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.svc-vchip.a .v{background:var(--brand)}
+.svc-vchip.b .v{background:var(--amber)}
+.svc-vchip.c .v{background:var(--green)}
+.svc-vchip.d .v{background:#6540C7}
+@media(max-width:900px){
+  .services{grid-template-columns:1fr}
+  .svc.big,.svc.med,.svc.sm{grid-column:span 1}
+}
+
+/* ======== FEATURED PRODUCT ======== */
+.feat{background:var(--bg-card);border:1px solid var(--line);border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;top:-20%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,var(--brand-tint) 0%,transparent 70%);pointer-events:none}
+.feat-content{position:relative}
+.feat-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:var(--amber-tint);color:#9A6C0F;font-size:12px;font-weight:500;margin-bottom:18px}
+.feat h2{font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;line-height:1.2;margin-bottom:18px;max-width:22ch}
+.feat p{color:var(--ink-dim);font-size:16.5px;line-height:1.55;margin-bottom:28px;max-width:44ch}
+.feat-stats{display:grid;grid-template-columns:repeat(3,auto);gap:32px;margin-bottom:28px;padding:20px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.feat-stat .n{font-size:28px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.feat-stat .l{font-size:12px;color:var(--ink-dim);margin-top:2px}
+.feat-visual{position:relative}
+.feat-device{background:var(--ink);border-radius:24px;padding:12px;position:relative;box-shadow:var(--shadow-lg)}
+.feat-device-screen{background:var(--bg-card);border-radius:14px;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column}
+.feat-device-top{background:var(--brand);color:#fff;padding:24px 20px 28px;text-align:center}
+.feat-device-top .eyebrow{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px}
+.feat-device-top .amount{font-size:38px;font-weight:600;letter-spacing:-0.02em}
+.feat-device-top .amount .sup{font-size:20px;vertical-align:top;margin-right:2px}
+.feat-device-top .subtext{font-size:12px;opacity:.8;margin-top:4px}
+.feat-device-body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px}
+.feat-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.feat-row:last-child{border-bottom:0}
+.feat-row .k{font-size:12px;color:var(--ink-dim)}
+.feat-row .v{font-size:13px;font-weight:500}
+.feat-btn{margin-top:auto;background:var(--ink);color:#fff;text-align:center;padding:12px;border-radius:10px;font-size:13px;font-weight:500}
+
+/* SkyDonate campaign card (home feature) */
+.sd-card{background:var(--bg-card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:14px;position:relative}
+.sd-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sd-live{font-family:var(--mono);font-size:11px;letter-spacing:0.1em;color:var(--ink-dim);display:inline-flex;align-items:center;gap:8px}
+.sd-dot{width:7px;height:7px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 0 color-mix(in oklab, var(--rose) 60%, transparent);animation:sdPulse 1.8s ease-out infinite}
+@keyframes sdPulse{0%{box-shadow:0 0 0 0 color-mix(in oklab, var(--rose) 55%, transparent)}70%{box-shadow:0 0 0 10px color-mix(in oklab, var(--rose) 0%, transparent)}100%{box-shadow:0 0 0 0 color-mix(in oklab, var(--rose) 0%, transparent)}}
+.sd-time{font-family:var(--mono);font-size:11px;letter-spacing:0.06em;color:var(--ink-mute);background:var(--bg-soft);padding:4px 10px;border-radius:999px}
+.sd-raised{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:2px}
+.sd-raised-amt{font-size:44px;font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+.sd-raised-goal{font-size:13px;color:var(--ink-dim)}
+.sd-raised-goal strong{color:var(--ink);font-weight:600}
+.sd-bar{height:6px;background:var(--bg-soft);border-radius:999px;overflow:hidden;position:relative}
+.sd-bar-fill{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand-hi));border-radius:999px;position:relative}
+.sd-bar-fill::after{content:"";position:absolute;right:0;top:-3px;width:12px;height:12px;border-radius:50%;background:var(--brand-hi);box-shadow:0 0 0 3px var(--bg-card),0 2px 6px rgba(46,91,255,0.35)}
+.sd-meta{font-size:12.5px;color:var(--ink-dim);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sd-meta strong{color:var(--ink);font-weight:600}
+.sd-sep{color:var(--ink-mute)}
+.sd-divide{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:4px 0 2px}
+.sd-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-mute)}
+.sd-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:-4px}
+.sd-chip{border:1px solid var(--line);background:var(--bg-card);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .14s;font-family:inherit;letter-spacing:-0.01em}
+.sd-chip:hover{border-color:var(--ink-dim)}
+.sd-chip.selected{background:var(--ink);color:var(--nav-cta-ink);border-color:var(--ink)}
+.sd-chip-other{color:var(--ink-dim);font-weight:500}
+.sd-freq{font-family:var(--mono);font-size:11.5px;letter-spacing:0.04em;color:var(--ink-mute);display:flex;align-items:center;gap:10px;margin-top:-4px}
+.sd-freq-opt{cursor:pointer;transition:color .14s;padding:2px 0}
+.sd-freq-opt:hover{color:var(--ink-dim)}
+.sd-freq-opt.active{color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:1px}
+.sd-freq-sep{color:var(--line)}
+.sd-cta{margin-top:4px;background:var(--ink);color:var(--nav-cta-ink);border:0;padding:16px 22px;border-radius:14px;font-size:15px;font-weight:500;cursor:pointer;transition:all .16s;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.sd-cta strong{font-weight:700}
+.sd-cta svg{width:16px;height:16px;transition:transform .16s}
+.sd-cta:hover{background:var(--brand)}
+.sd-cta:hover svg{transform:translateX(2px)}
+.sd-foot{text-align:center;font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;color:var(--ink-mute);text-transform:uppercase}
+.feat-float{position:absolute;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-md);padding:12px 14px;display:flex;align-items:center;gap:10px;transition:transform .26s ease,box-shadow .26s ease,opacity .26s ease}
+.feat-float.f1{top:20px;right:-10px}
+.feat-float.f2{bottom:40px;left:-20px}
+.feat-float .fi{width:32px;height:32px;border-radius:8px;background:var(--amber-tint);display:flex;align-items:center;justify-content:center;color:#C48318;font-weight:600;font-size:13px}
+.feat-float.f2 .fi{background:#DDF2E8;color:#1E8D5E}
+.feat-float .ft{font-size:12px;font-weight:500;min-width:96px}
+.feat-float .ft .d{color:var(--ink-dim);font-size:11px;font-weight:400;margin-top:2px}
+.feat-float.pulse{animation:donorPulse .52s cubic-bezier(.22,1,.36,1)}
+@keyframes donorPulse{0%{transform:scale(.96);opacity:.72}55%{transform:scale(1.045);box-shadow:0 18px 42px rgba(20,22,30,.18)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.feat-float.pulse{animation:none}}
+@media(max-width:1060px){.feat{grid-template-columns:1fr;padding:40px}.feat-stats{grid-template-columns:repeat(3,auto);gap:24px}}
+@media(max-width:640px){.feat{padding:32px}.feat-stats{grid-template-columns:1fr;gap:14px}}
+
+/* ======== WORK GRID ======== */
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.work-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;cursor:default;transition:all .22s ease;display:flex;flex-direction:column}
+a.work-card{cursor:pointer}
+a.work-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.work-card.wide{grid-column:span 8}
+.work-card.tall{grid-column:span 4;grid-row:span 2}
+.work-card.third{grid-column:span 4}
+.work-card.half{grid-column:span 6}
+.work-thumb{aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--bg-soft)}
+.work-card.tall .work-thumb{aspect-ratio:3/4}
+.work-placeholder{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-start;background:linear-gradient(135deg,var(--brand-tint) 0%,#F5EDFF 100%);padding:22px;isolation:isolate}
+.work-placeholder::before{content:"";position:absolute;inset:46px 24px 24px;border-radius:18px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.86);box-shadow:0 18px 44px rgba(20,22,30,.13);z-index:0}
+.work-placeholder::after{content:"";position:absolute;left:48px;right:48px;bottom:42px;height:34%;border-radius:14px;background:linear-gradient(90deg,rgba(46,91,255,.18),rgba(46,91,255,.04)),repeating-linear-gradient(90deg,transparent 0 18%,rgba(20,22,30,.08) 18% 19%,transparent 19% 33%);z-index:0}
+.work-placeholder.a::after{background:linear-gradient(135deg,rgba(255,122,122,.24),rgba(255,184,77,.08)),repeating-linear-gradient(0deg,transparent 0 14px,rgba(20,22,30,.08) 14px 15px)}
+.work-placeholder.b::after{background:linear-gradient(135deg,rgba(47,178,123,.22),rgba(46,91,255,.08)),radial-gradient(circle at 72% 35%,rgba(47,178,123,.28) 0 9px,transparent 10px)}
+.work-placeholder.c::after{background:linear-gradient(135deg,rgba(138,91,255,.20),rgba(255,122,174,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 20px,transparent 20px 38px)}
+.work-placeholder.d::after{background:linear-gradient(135deg,rgba(196,131,24,.22),rgba(255,122,122,.08)),repeating-linear-gradient(90deg,transparent 0 16%,rgba(20,22,30,.08) 16% 17%,transparent 17% 34%)}
+.work-placeholder.a{background:linear-gradient(135deg,#FFE8D6 0%,#FFD6D6 100%)}
+.work-placeholder.b{background:linear-gradient(135deg,#DDF2E8 0%,#D6EEFF 100%)}
+.work-placeholder.c{background:linear-gradient(135deg,#ECE4FF 0%,#FFE1F0 100%)}
+.work-placeholder.d{background:linear-gradient(135deg,var(--amber-tint) 0%,#FFE8D6 100%)}
+.work-placeholder-chip{background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);padding:10px 16px;border-radius:999px;font-family:var(--mono);font-size:11px;color:var(--ink-dim);font-weight:500;box-shadow:0 8px 24px rgba(20,22,30,.08);position:relative;z-index:1}
+.work-meta{padding:20px 22px}
+.work-meta .tag{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--brand);margin-bottom:6px}
+.work-meta h3{font-size:20px;font-weight:600;letter-spacing:-0.015em;margin-bottom:6px}
+.work-meta .desc{font-size:14px;color:var(--ink-dim);line-height:1.5}
+.work-stats{display:flex;gap:20px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.work-stats .s .n{font-weight:600;font-size:15px}
+.work-stats .s .l{font-size:11px;color:var(--ink-dim)}
+@media(max-width:900px){
+  .work{grid-template-columns:1fr}
+  .work-card.wide,.work-card.tall,.work-card.third,.work-card.half{grid-column:span 1;grid-row:auto}
+}
+
+
+/* ======== HOME PRODUCT PORTFOLIO ======== */
+.home-products{display:grid;gap:18px}
+.hp-feature{background:linear-gradient(135deg,var(--bg-card) 0%,var(--bg-soft) 100%);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(340px,1.1fr);gap:30px;align-items:stretch;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.hp-feature::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 12%,rgba(46,91,255,.12),transparent 32%),radial-gradient(circle at 12% 88%,rgba(47,178,123,.10),transparent 28%);pointer-events:none}
+.hp-feature>*{position:relative;z-index:1}
+.hp-kicker{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
+.hp-feature h3{font-family:var(--display);font-size:clamp(30px,3vw,46px);line-height:1.04;letter-spacing:-.03em;max-width:12ch;margin:0}
+.hp-feature p{margin-top:16px;color:var(--ink-dim);font-size:16px;line-height:1.58;max-width:58ch}
+.hp-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.hp-tags span{border:1px solid var(--line);background:var(--bg-card);border-radius:999px;padding:8px 11px;font-size:12px;font-weight:650;color:var(--ink-dim)}
+.hp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.hp-stat{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.hp-stat strong{display:block;font-family:var(--display);font-size:28px;line-height:1;letter-spacing:-.03em}.hp-stat span{display:block;font-size:12px;color:var(--ink-dim);margin-top:5px;line-height:1.35}
+.hp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hp-actions a{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 16px;font-size:14px;font-weight:700;text-decoration:none}.hp-actions .primary{background:var(--ink);color:var(--nav-cta-ink)}.hp-actions .ghost{border:1px solid var(--line);color:var(--ink);background:var(--bg-card)}
+.hp-command{background:#0F1117;color:#fff;border-radius:24px;overflow:hidden;box-shadow:0 24px 70px rgba(20,22,30,.20);align-self:stretch;display:flex;flex-direction:column;min-height:360px}
+.hp-window{height:44px;background:#151923;display:flex;align-items:center;gap:8px;padding:0 16px;font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.58)}.hp-window i{width:10px;height:10px;border-radius:50%;display:block}.hp-window i:nth-child(1){background:#FF6B6B}.hp-window i:nth-child(2){background:#FFB84D}.hp-window i:nth-child(3){background:#2FB27B}.hp-window span{margin-left:8px}
+.hp-command-body{padding:22px;display:grid;gap:14px;flex:1}.hp-command-top{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}.hp-campaign{background:#fff;color:var(--ink);border-radius:18px;padding:18px}.hp-campaign small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--ink-mute);text-transform:uppercase}.hp-campaign strong{display:block;font-family:var(--display);font-size:38px;line-height:1;margin-top:12px;letter-spacing:-.04em}.hp-command-pill{background:rgba(46,91,255,.16);color:#BFD0FF;border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
+.hp-bar{height:8px;background:var(--bg-soft);border-radius:999px;margin-top:14px;overflow:hidden}.hp-bar span{display:block;width:80%;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--green))}
+.hp-command-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hp-command-tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:14px}.hp-command-tile span{display:block;font-size:11px;color:rgba(255,255,255,.55);margin-bottom:8px}.hp-command-tile strong{font-size:18px}
+.hp-command-list{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:18px;padding:10px}.hp-command-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}.hp-command-row:last-child{border-bottom:0}.hp-status{color:#70E0AA;font-weight:700}
+.hp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.hp-card{background:var(--bg-card);border:1px solid var(--line);border-radius:20px;padding:20px;min-height:220px;display:flex;flex-direction:column;transition:all .2s ease}.hp-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#D3CEC0}.hp-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}.hp-icon svg{width:20px;height:20px}.hp-card h3{font-size:18px;letter-spacing:-.015em;margin:0 0 8px}.hp-card p{color:var(--ink-dim);font-size:14px;line-height:1.52;margin:0}.hp-card .more{margin-top:auto;padding-top:18px;color:var(--brand);font-weight:700;font-size:13px}.hp-icon.blue{background:#EEF2FF;color:#2E5BFF}.hp-icon.green{background:#ECFDF5;color:#059669}.hp-icon.amber{background:#FFFBEB;color:#D97706}.hp-icon.purple{background:#F5F3FF;color:#7C3AED}.hp-icon.rose{background:#FFF1F2;color:#E11D48}.hp-icon.slate{background:var(--bg-soft);color:var(--ink-dim)}
+@media(max-width:1120px){.hp-feature{grid-template-columns:1fr}.hp-command{min-height:auto}.hp-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.hp-feature{padding:22px;border-radius:22px}.hp-stats,.hp-command-grid,.hp-grid{grid-template-columns:1fr}.hp-feature h3{max-width:none}.hp-command-body{padding:16px}.hp-command-top{grid-template-columns:1fr}.hp-command-pill{justify-self:start}}
+
+/* ======== TESTIMONIALS ======== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.testi-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column}
+.testi-card .stars{color:var(--amber);font-size:14px;letter-spacing:1px;margin-bottom:14px}
+.testi-card blockquote{font-size:16px;line-height:1.55;margin-bottom:20px;font-weight:500;letter-spacing:-0.01em;flex:1}
+.testi-card .who{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.testi-card .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}
+.testi-card .avatar.a{background:#DBE7FF;color:#2E5BFF}
+.testi-card .avatar.b{background:#DDF2E8;color:#1E8D5E}
+.testi-card .avatar.c{background:#FFE0E0;color:#C64949}
+.testi-card .n{font-weight:600;font-size:14px}
+.testi-card .r{font-size:12px;color:var(--ink-dim);margin-top:2px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+
+/* ======== FAQ ======== */
+.faq-item.open .faq-body{max-height:900px}
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+</head>
+<body>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a class="nav-link active" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <div style="display:flex;align-items:center">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="shell">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span>Accepting 2 new projects for Q3 2026</div>
+      <h1>Websites, plugins, apps.<br>Built to <span class="underline">ship</span>.</h1>
+      <p class="hero-sub">Senior web engineering for ambitious teams: custom websites, Laravel and Next.js builds, commercial plugins, mobile apps and hosting under one accountable roof.</p>
+      <div class="hero-ctas">
+        <a href="#start" class="btn-primary">Start a project <span class="arrow">→</span></a>
+        <a href="#work" class="btn-ghost">View products</a>
+      </div>
+      <div class="hero-meta">
+        <div class="faces"><img src="assets/customers.png" alt="Happy customers" /></div>
+        <div>
+          <div class="stars"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg></div>
+          <div style="font-size:12px;color:var(--ink-dim);margin-top:2px">150+ projects · 4.9 avg · 12 yrs in business</div>
+        </div>
+      </div>
+    </div><!-- /hero-content -->
+
+    <div class="hero-visual">
+      <div class="hero-lottie-frame" aria-label="Animated programmer illustration">
+        <div class="hero-lottie" id="homeProgrammerLottie"></div>
+      </div>
+    </div><!-- /hero-visual -->
+
+  </div>
+</section>
+
+<!-- ============ LOGO BAR ============ -->
+<section class="logobar">
+  <div class="logobar-marquee">
+    <div class="logobar-track">
+      <!-- set 1 -->
+      <div class="logobar-row">
+        <div class="logobar-item lh-tall">
+          <img class="logo-light" src="assets/logos/rise-light.svg" alt="Rise Support">
+          <img class="logo-dark" src="assets/logos/rise-dark.svg" alt="Rise Support">
+        </div>
+        <div class="logobar-item lh-tall">
+          <img class="logo-light" src="assets/logos/srs-light.svg" alt="SRS Dubai">
+          <img class="logo-dark" src="assets/logos/srs-dark.svg" alt="SRS Dubai">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/crisisaid-light.svg" alt="Crisis Aid">
+          <img class="logo-dark" src="assets/logos/crisisaid-dark.svg" alt="Crisis Aid">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/cryosthetics-light.svg" alt="Clinic booking system">
+          <img class="logo-dark" src="assets/logos/cryosthetics-dark.svg" alt="Clinic booking system">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/ppp-light.svg" alt="PPP Jordan">
+          <img class="logo-dark" src="assets/logos/ppp-dark.svg" alt="PPP Jordan">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/skinhouse-dark.svg" alt="Aesthetics booking site">
+          <img class="logo-dark" src="assets/logos/skinhouse-light.svg" alt="Aesthetics booking site">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/education-light.svg" alt="Everything Education">
+          <img class="logo-dark" src="assets/logos/education-dark.svg" alt="Everything Education">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/athiel-light.svg" alt="Athiel">
+          <img class="logo-dark" src="assets/logos/athiel-dark.svg" alt="Athiel">
+        </div>
+        <div class="logobar-item lh-newstead">
+          <img class="logo-light" src="assets/logos/newsteadmechanical-light.svg" alt="Newstead Mechanical">
+          <img class="logo-dark" src="assets/logos/newsteadmechanical-dark.svg" alt="Newstead Mechanical">
+        </div>
+        <div class="logobar-item lh-logo023">
+          <img class="logo-light" src="assets/logos/logo-023-light.svg" alt="Logo 023">
+          <img class="logo-dark" src="assets/logos/logo-023-dark.svg" alt="Logo 023">
+        </div>
+      </div>
+      <!-- set 2: duplicate for seamless loop -->
+      <div class="logobar-row" aria-hidden="true">
+        <div class="logobar-item lh-tall">
+          <img class="logo-light" src="assets/logos/rise-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/rise-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-tall">
+          <img class="logo-light" src="assets/logos/srs-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/srs-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/crisisaid-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/crisisaid-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/cryosthetics-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/cryosthetics-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/ppp-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/ppp-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-xwide">
+          <img class="logo-light" src="assets/logos/skinhouse-dark.svg" alt="">
+          <img class="logo-dark" src="assets/logos/skinhouse-light.svg" alt="">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/education-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/education-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-wide">
+          <img class="logo-light" src="assets/logos/athiel-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/athiel-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-newstead">
+          <img class="logo-light" src="assets/logos/newsteadmechanical-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/newsteadmechanical-dark.svg" alt="">
+        </div>
+        <div class="logobar-item lh-logo023">
+          <img class="logo-light" src="assets/logos/logo-023-light.svg" alt="">
+          <img class="logo-dark" src="assets/logos/logo-023-dark.svg" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="dot"></span>What we do</span>
+      <h2>One team for your website, plugins, apps, and hosting.</h2>
+      <p class="section-sub">Most agencies stop at design. We build the infrastructure underneath so you hire one vendor instead of four.</p>
+    </div>
+
+    <div class="services">
+      <a href="website-design.html" class="svc big">
+        <div class="svc-icon blue">&lt;/&gt;</div>
+        <h3>Website design</h3>
+        <p>Custom WordPress, Laravel and Next.js builds with clean admin workflows, ecommerce, integrations and performance-first architecture.</p>
+        <div class="svc-visual">
+          <div class="svc-vchip a"><span class="v"></span>PageSpeed 96</div>
+          <div class="svc-vchip c"><span class="v"></span>Core Web Vitals <svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="svc-vchip b"><span class="v"></span>WCAG 2.2 AA</div>
+          <div class="svc-vchip d"><span class="v"></span>UK hosted</div>
+        </div>
+        <span class="more">Explore service <span>→</span></span>
+      </a>
+
+      <a href="custom-plugins.html" class="svc med">
+        <div class="svc-icon amber">{P}</div>
+        <h3>Commercial plugins</h3>
+        <p>Eight WordPress plugins in production: SkyDonate, Sky360, Sky Salon Locator, Academy Training Booking and more. We sell the software we build.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">SkyDonate</span>
+          <span class="svc-tag">2FA</span>
+          <span class="svc-tag">Sky360</span>
+          <span class="svc-tag">Salon locator</span>
+          <span class="svc-tag">Booking</span>
+        </div>
+        <span class="more">Explore service <span>→</span></span>
+      </a>
+
+      <a href="mobile-apps.html" class="svc sm">
+        <div class="svc-icon purple">⌘</div>
+        <h3>Mobile apps</h3>
+        <p>iOS and Android with React Native or Flutter, from build to App Store approval.</p>
+        <span class="more">Learn more <span>→</span></span>
+      </a>
+
+      <a href="seo-analytics.html" class="svc sm">
+        <div class="svc-icon green">⇈</div>
+        <h3>SEO &amp; growth</h3>
+        <p>Technical audits, local SEO, service × location landing page programmes.</p>
+        <span class="more">Learn more <span>→</span></span>
+      </a>
+
+      <a href="hosting.html" class="svc sm">
+        <div class="svc-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Hosting &amp; care</h3>
+        <p>UK servers, staging, WAF, daily backups, managed hosting, Cloud VPS and dedicated servers.</p>
+        <span class="more">Learn more <span>→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCT ============ -->
+<section class="section" id="products">
+  <div class="shell">
+    <div class="feat">
+      <div class="feat-content">
+        <div class="feat-badge"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg> Flagship product</div>
+        <h2>SkyDonate: the donation platform built to ship.</h2>
+        <p>Gift Aid, recurring giving, HPOS-ready, licence-protected. One of the commercial products we maintain and battle-test across live client sites.</p>
+        <div class="feat-stats">
+          <div class="feat-stat"><div class="n">£10M+</div><div class="l">Raised across charities, 2022–2026</div></div>
+          <div class="feat-stat"><div class="n">15</div><div class="l">Charities supported</div></div>
+          <div class="feat-stat"><div class="n">0s</div><div class="l">Downtime 2025</div></div>
+        </div>
+        <div class="hero-ctas">
+          <a href="products.html" class="btn-primary">See all products <span class="arrow">→</span></a>
+          <a href="products.html" class="btn-ghost">View products</a>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="sd-card">
+          <div class="sd-head">
+            <div class="sd-live"><span class="sd-dot"></span>LIVE · Ramadan Appeal</div>
+            <div class="sd-time">12d left</div>
+          </div>
+
+          <div class="sd-raised">
+            <div class="sd-raised-amt" data-sd-count data-value="482300" data-format="currency">£482,300</div>
+            <div class="sd-raised-goal">raised of <strong>£600,000</strong> goal · 80%</div>
+          </div>
+          <div class="sd-bar"><div class="sd-bar-fill" style="width:80%" data-progress="80"></div></div>
+          <div class="sd-meta">
+            <span><strong data-sd-count data-value="3142" data-format="number">3,142</strong> donors</span>
+            <span class="sd-sep">·</span>
+            <span><strong data-sd-count data-value="47" data-format="percent">47%</strong> recurring</span>
+            <span class="sd-sep">·</span>
+            <span>Gift Aid <strong>on</strong></span>
+          </div>
+
+          <div class="sd-divide"></div>
+
+          <div class="sd-lbl">Quick give</div>
+          <div class="sd-chips">
+            <button class="sd-chip" type="button">£25</button>
+            <button class="sd-chip" type="button">£50</button>
+            <button class="sd-chip selected" type="button">£100</button>
+            <button class="sd-chip" type="button">£250</button>
+            <button class="sd-chip sd-chip-other" type="button">Custom</button>
+          </div>
+
+          <div class="sd-freq">
+            <span class="sd-freq-opt active">One-time</span>
+            <span class="sd-freq-sep">/</span>
+            <span class="sd-freq-opt">Monthly</span>
+          </div>
+
+          <button class="sd-cta" type="button">
+            Donate <strong>£100</strong> with Gift Aid
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <div class="sd-foot">Secured · Apple Pay · Google Pay · Card</div>
+        </div>
+
+        <div class="feat-float f1">
+          <div class="fi">£</div>
+          <div class="ft"><span data-donor-title>New donor</span><div class="d" data-donor-time>Just now</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS SHOWCASE ============ -->
+<section class="section" id="work">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="dot"></span>Product suite</span>
+      <h2>Products that turn repeat problems into owned software.</h2>
+      <p class="section-sub">Eight maintained WordPress products for donations, analytics, bookings, directories, nursery admissions, prayer timetables and rental quote workflows.</p>
+    </div>
+
+    <div class="home-products">
+      <article class="hp-feature">
+        <div class="hp-feature-copy">
+          <div class="hp-kicker">Flagship platform</div>
+          <h3>SkyDonate fundraising stack.</h3>
+          <p>Campaign pages, recurring giving, donor accounts, Gift Aid capture and WooCommerce payments in one product family. Sky Gift Claim adds HMRC batch submission when charities need the back office to match the front end.</p>
+          <div class="hp-tags">
+            <span>Donation pages</span>
+            <span>Recurring giving</span>
+            <span>Gift Aid</span>
+            <span>WooCommerce</span>
+          </div>
+          <div class="hp-stats">
+            <div class="hp-stat"><strong>£10M+</strong><span>Raised across charities</span></div>
+            <div class="hp-stat"><strong>15</strong><span>Charities supported</span></div>
+            <div class="hp-stat"><strong>2022-26</strong><span>Live product period</span></div>
+          </div>
+          <div class="hp-actions">
+            <a class="primary" href="skydonate.html">Explore SkyDonate <span>→</span></a>
+            <a class="ghost" href="sky-gift-claim.html">Gift Aid product</a>
+          </div>
+        </div>
+
+        <div class="hp-command" aria-label="SkyDonate product preview">
+          <div class="hp-window"><i></i><i></i><i></i><span>skydonate.app · Campaign control</span></div>
+          <div class="hp-command-body">
+            <div class="hp-command-top">
+              <div class="hp-campaign">
+                <small>Live appeal</small>
+                <strong>£482,300</strong>
+                <div class="hp-bar"><span></span></div>
+              </div>
+              <div class="hp-command-pill">80% funded</div>
+            </div>
+            <div class="hp-command-grid">
+              <div class="hp-command-tile"><span>Donors</span><strong>3,142</strong></div>
+              <div class="hp-command-tile"><span>Recurring</span><strong>47%</strong></div>
+              <div class="hp-command-tile"><span>Gift Aid</span><strong>On</strong></div>
+            </div>
+            <div class="hp-command-list">
+              <div class="hp-command-row"><span>Gift Aid batch</span><strong class="hp-status">Ready</strong></div>
+              <div class="hp-command-row"><span>Campaign page</span><strong class="hp-status">Live</strong></div>
+              <div class="hp-command-row"><span>Donor accounts</span><strong class="hp-status">Active</strong></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="hp-grid">
+        <a class="hp-card" href="sky360.html"><span class="hp-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><h3>Sky360</h3><p>Analytics, SEO pages, WhatsApp, UTM, Google Ads, CAPTCHA and 2FA in one business toolkit.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="sky-clinic-booking.html"><span class="hp-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 15h6"/></svg></span><h3>Sky Clinic Booking</h3><p>Appointment booking with smart availability, payments, Elementor popups and Google Calendar sync.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="sky-training-bookings.html"><span class="hp-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><h3>Sky Training Bookings</h3><p>Course bookings, waitlists, calendar sync, reminders, learner areas and PDF certificates.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="sky-salon-locator.html"><span class="hp-icon purple"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Sky Salon Locator</h3><p>Google Maps directory with salon self-registration, approval workflow, profiles and analytics.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="sky-prayer-timetable.html"><span class="hp-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><h3>Sky Prayer Timetable</h3><p>City prayer pages, Hijri dates, Elementor widgets, CSV imports and printable PDFs.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="nursery360.html"><span class="hp-icon slate"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-6h6v6"/><path d="M4 19h16"/></svg></span><h3>Nursery360</h3><p>Waiting list CRM for UK nurseries with parent lookup, emails, reports and GDPR tools.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="sky-car-rental-quote.html"><span class="hp-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l2-5h14l2 5"/><path d="M5 13h14v6H5z"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></span><h3>Car Rental Quote</h3><p>Quote capture, admin workflow, customer emails, payment links and vehicle widgets.</p><span class="more">Product page →</span></a>
+        <a class="hp-card" href="products.html"><span class="hp-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><h3>All products</h3><p>Browse the full product lineup and compare the product pages together.</p><span class="more">View products →</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PROCESS ============ -->
+<section class="section" id="process" style="background:var(--bg-soft);margin:0 var(--pad-x);border-radius:32px">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="dot"></span>How we work</span>
+      <h2>Four phases from first brief to shipped system.</h2>
+    </div>
+    <div class="process">
+      <div class="proc-card">
+        <div class="proc-n">1</div>
+        <h3>Discover</h3>
+        <p>Interviews, analytics audit, competitive teardown. You leave with a written brief we both sign off.</p>
+        <div class="proc-time">≈ 1 week</div>
+      </div>
+      <div class="proc-card">
+        <div class="proc-n">2</div>
+        <h3>Design</h3>
+        <p>Information architecture, content design, hi-fi mocks. One direction, iterated: no throwaway concepts.</p>
+        <div class="proc-time">≈ 3 weeks</div>
+      </div>
+      <div class="proc-card">
+        <div class="proc-n">3</div>
+        <h3>Build</h3>
+        <p>Weekly demos on staging. Shared Linear board. Code you can inspect as we ship it.</p>
+        <div class="proc-time">≈ 4–8 weeks</div>
+      </div>
+      <div class="proc-card">
+        <div class="proc-n">4</div>
+        <h3>Support</h3>
+        <p>Handover, training, retainer if you want one. Our client relationships average 3+ years.</p>
+        <div class="proc-time">Ongoing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="dot"></span>What clients say</span>
+      <h2>Not referrals we asked for. Work that earned them.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg></div>
+        <blockquote>&ldquo;Sky are the first agency in eight years who could explain the database schema and the colour palette in the same meeting. That's rarer than it sounds.&rdquo;</blockquote>
+        <div class="who">
+          <div class="avatar a">AR</div>
+          <div>
+            <div class="n">Dr. A. Rahman</div>
+            <div class="r">Head of Digital · Global Healing Hub</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg></div>
+        <blockquote>&ldquo;They rebuilt our clinic site, launched our booking flow, and stayed on the retainer. Page speed went from embarrassing to exceptional. Conversion doubled.&rdquo;</blockquote>
+        <div class="who">
+          <div class="avatar b">ML</div>
+          <div>
+            <div class="n">Marcus L.</div>
+            <div class="r">Founder · Private Clinic Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="stars"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg></div>
+        <blockquote>&ldquo;Fixed-cost from spec actually meant fixed cost. We shipped on time, on budget. The Linear board kept us honest: we saw every task, every week.&rdquo;</blockquote>
+        <div class="who">
+          <div class="avatar c">SR</div>
+          <div>
+            <div class="n">Samira R.</div>
+            <div class="r">Operations Director · Everything Education</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="stats">
+      <div class="stats-side">
+        <h3>Twelve years. One owner. Same team.</h3>
+        <p>No churn, no hand-offs, no "the person who built this has left". The people who design your project still pick up the phone in year three.</p>
+      </div>
+      <div class="stats-nums">
+        <div class="stat-num">
+          <div class="n">12<span class="u">yrs</span></div>
+          <div class="l">In business, same owner</div>
+        </div>
+        <div class="stat-num">
+          <div class="n">150<span class="u">+</span></div>
+          <div class="l">Clients served</div>
+        </div>
+        <div class="stat-num">
+          <div class="n">30<span class="u">+</span></div>
+          <div class="l">Apps shipped to store</div>
+        </div>
+        <div class="stat-num">
+          <div class="n">99.98<span class="u">%</span></div>
+          <div class="l">Hosting uptime 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="dot"></span>Questions</span>
+      <h2>Things you probably want to ask.</h2>
+    </div>
+    <div class="faq-wrap" id="faqList">
+      <div class="faq-item open">
+        <div class="faq-head"><div class="faq-q">How long does a typical project take?</div><div class="faq-tog"></div></div>
+        <div class="faq-body"><div class="faq-body-inner">Most engagements run 8–14 weeks from kickoff to launch. Discovery is usually a week, design three, build four to eight. We take on 4–6 new projects per quarter so we're rarely more than a month from kickoff.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-head"><div class="faq-q">Why don't you show pricing?</div><div class="faq-tog"></div></div>
+        <div class="faq-body"><div class="faq-body-inner">Every project is custom. Our enquiry form asks for a budget range: that's the fastest way to know if we're the right fit. If we're not, we'll tell you, and often recommend someone who is.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-head"><div class="faq-q">What's included in a build?</div><div class="faq-tog"></div></div>
+        <div class="faq-body"><div class="faq-body-inner">Design, build, content migration, SEO preservation, accessibility audit, 301 redirects, training, 30-day bug warranty, and the source code. Hosting and ongoing care are separate; most clients add a retainer.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-head"><div class="faq-q">Do you work outside the UK?</div><div class="faq-tog"></div></div>
+        <div class="faq-body"><div class="faq-body-inner">Yes. We've shipped German, Arabic (RTL), and mixed-language builds. Hosting is UK by default but we'll run it wherever your audience is.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-head"><div class="faq-q">Can we own the code?</div><div class="faq-tog"></div></div>
+        <div class="faq-body"><div class="faq-body-inner">Always. Every custom build ships with a full repo handover and deployment runbook. Commercial plugins are licensed; custom plugin work is yours.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section" id="start">
+  <div class="shell">
+    <div class="cta">
+      <div class="cta-content">
+        <h2>Tell us what you're trying to solve.</h2>
+        <p>The enquiry form takes about four minutes. We reply to every one within a working day. If we're not the right fit, we'll tell you.</p>
+        <div class="cta-ctas">
+          <a href="start-a-project.html" class="cta-btn-primary">Open the enquiry form <span>→</span></a>
+          <a href="mailto:into@skywebdesign.co.uk" class="cta-btn-ghost">into@skywebdesign.co.uk</a>
+        </div>
+        <div class="cta-trust">
+          <span>⏱ Reply within 1 working day</span>
+          <span><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No obligation</span>
+          <span><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg> 4.9 avg across 150+ projects</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, mobile apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="seo-analytics.html">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="assets/js/site.js"></script>
+<script src="assets/js/lottie.min.js"></script>
+<script src="assets/lottie/programmer.js"></script>
+
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+
+/* SkyDonate scroll-triggered counters */
+(function () {
+  var card = document.querySelector(".sd-card");
+  if (!card) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fill = card.querySelector(".sd-bar-fill");
+  var counters = Array.prototype.slice.call(card.querySelectorAll("[data-sd-count]"));
+  var targetProgress = fill ? Number(fill.getAttribute("data-progress") || 80) : 80;
+  var counterStarted = false;
+  var ticking = false;
+
+  function format(value, type) {
+    var rounded = Math.round(value);
+    if (type === "currency") return "£" + rounded.toLocaleString("en-GB");
+    if (type === "percent") return rounded.toLocaleString("en-GB") + "%";
+    return rounded.toLocaleString("en-GB");
+  }
+
+  function setCounters(progress) {
+    counters.forEach(function (el) {
+      var target = Number(el.getAttribute("data-value")) || 0;
+      var type = el.getAttribute("data-format") || "number";
+      el.textContent = format(target * progress, type);
+    });
+  }
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function scrollProgress() {
+    var rect = card.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var start = vh * 0.92;
+    var end = vh * 0.34;
+    var raw = (start - rect.top) / (start - end);
+    return Math.max(0, Math.min(raw, 1));
+  }
+
+  function updateBar() {
+    ticking = false;
+    if (!fill) return;
+    var progress = reduceMotion ? 1 : easeOutCubic(scrollProgress());
+    fill.style.width = (targetProgress * progress) + "%";
+  }
+
+  function requestBarUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updateBar);
+  }
+
+  function startCounters() {
+    if (counterStarted) return;
+    counterStarted = true;
+
+    if (reduceMotion) {
+      setCounters(1);
+      return;
+    }
+
+    var duration = 1800;
+    var startTime = performance.now();
+    function tick(now) {
+      var t = Math.min((now - startTime) / duration, 1);
+      setCounters(easeOutCubic(t));
+      if (t < 1) requestAnimationFrame(tick);
+      else setCounters(1);
+    }
+    setCounters(0);
+    requestAnimationFrame(tick);
+  }
+
+  if (fill) {
+    fill.style.transition = "none";
+    fill.style.width = reduceMotion ? targetProgress + "%" : "0%";
+  }
+  setCounters(reduceMotion ? 1 : 0);
+  requestBarUpdate();
+
+  window.addEventListener("scroll", requestBarUpdate, { passive: true });
+  window.addEventListener("resize", requestBarUpdate);
+
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        startCounters();
+        observer.disconnect();
+      });
+    }, { threshold: 0.35, rootMargin: "0px 0px -80px 0px" });
+    observer.observe(card);
+  } else {
+    startCounters();
+  }
+})();
+
+
+
+/* SkyDonate floating donor pulse */
+(function () {
+  var floatCard = document.querySelector(".feat-float.f1");
+  if (!floatCard) return;
+
+  var title = floatCard.querySelector("[data-donor-title]");
+  var time = floatCard.querySelector("[data-donor-time]");
+  if (!title || !time) return;
+
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var events = [
+    ["New donor", "Just now"],
+    ["£50 donation", "2 sec ago"],
+    ["Monthly donor", "Just now"],
+    ["Gift Aid added", "4 sec ago"],
+    ["£250 donation", "Just now"]
+  ];
+  var index = 0;
+
+  function showNext() {
+    index = (index + 1) % events.length;
+    title.textContent = events[index][0];
+    time.textContent = events[index][1];
+
+    if (reduceMotion) return;
+    floatCard.classList.remove("pulse");
+    void floatCard.offsetWidth;
+    floatCard.classList.add("pulse");
+  }
+
+  window.setInterval(showNext, 2000);
+})();
+
+/* Homepage programmer Lottie */
+(function () {
+  var container = document.getElementById("homeProgrammerLottie");
+  if (!container || !window.lottie || !window.SkyProgrammerLottie) return;
+  window.lottie.loadAnimation({
+    container: container,
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    animationData: window.SkyProgrammerLottie,
+    rendererSettings: { preserveAspectRatio: "xMidYMid meet" }
+  });
+})();
+
+</script>
+</body>
+</html>

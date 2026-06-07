@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start a project · Sky Web Design</title>
+<meta name="description" content="Start a project with Sky Web Design. Tell us about your site, plugin, or app. UK engineering-led studio 12 years in business.">
+<meta property="og:title" content="Start a project · Sky Web Design">
+<meta property="og:description" content="Tell us what you're trying to build. We'll reply within one working day.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+.start-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+@media(max-width:960px){.start-grid{grid-template-columns:1fr;gap:32px}}
+.start-side{position:sticky;top:120px}
+.start-side h1{font-size:clamp(36px,4.4vw,52px);letter-spacing:-0.03em;line-height:1.05;margin-bottom:18px}
+.start-side .lede{font-size:18px;color:var(--ink-dim);line-height:1.55;margin-bottom:28px}
+.start-points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.start-points li{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:var(--ink-dim);line-height:1.5}
+.start-points li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--brand-tint);color:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E5BFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");background-size:12px 12px;background-position:center;background-repeat:no-repeat}
+.start-contact{margin-top:32px;padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-dim)}
+.start-contact strong{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.start-contact a{color:var(--brand);font-family:var(--mono);font-size:13px}
+.form-divider{margin:8px 0 20px;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--ink-mute);text-transform:uppercase;padding-top:16px;border-top:1px solid var(--line-soft)}
+.form-divider:first-child{border-top:0;padding-top:0;margin-top:0}
+.honeypot{position:absolute;left:-9999px;height:0;width:0;overflow:hidden}
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+</head>
+<body>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+      <nav class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+      <div style="display:flex;align-items:center">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+      </div>
+    </div>
+  </header>
+</div>
+
+<main>
+
+<section class="section">
+  <div class="shell">
+    <div class="crumbs"><a href="index.html">Home</a><span class="sep">/</span><span>Start a project</span></div>
+    <div class="start-grid" style="margin-top:48px">
+
+      <aside class="start-side">
+        <div class="hero-badge" style="margin-bottom:20px"><span class="dot"></span>Accepting 2 new projects for Q3 2026</div>
+        <h1>Tell us what you&rsquo;re trying to build.</h1>
+        <p class="lede">We&rsquo;ll reply within one working day, from a senior engineer, not a sales inbox. If we&rsquo;re the right fit, we&rsquo;ll book a 30-minute scoping call. If we&rsquo;re not, we&rsquo;ll tell you who is.</p>
+        <ul class="start-points">
+          <li>Fixed-price quotes, not hourly creep.</li>
+          <li>Senior engineer from kick-off to ship.</li>
+          <li>Plain-English plan before you sign anything.</li>
+          <li>30-day post-launch fixes included, always.</li>
+          <li>Own your code, no lock-in, no licence traps.</li>
+        </ul>
+        <div class="start-contact">
+          <strong>Prefer email?</strong>
+          <a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a><br>
+          <a href="tel:+447495462515">Phone: 07495 462515</a><br>
+          Address: Sky Web Design, 124 City Rd, London EC1V 2NX
+        </div>
+      </aside>
+
+      <div class="form-wrap">
+        <form action="#" method="post" id="startForm" autocomplete="on" novalidate>
+
+          <div class="form-divider">01 &middot; About you</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" required autocomplete="name" placeholder="e.g. Emily Carter">
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="e.g. emily@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company">Company or organisation</label>
+              <input type="text" id="company" name="company" autocomplete="organization" placeholder="e.g. Oakfield Clinic">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone (optional)</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="e.g. 07123 456789">
+            </div>
+          </div>
+
+          <div class="form-divider">02 &middot; The project</div>
+          <div class="form-group">
+            <label>What kind of project? <span class="req">*</span></label>
+            <div class="form-chips">
+              <label class="form-chip"><input type="checkbox" name="type[]" value="new-website"> New website</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="site-rebuild"> Site rebuild</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="plugin"> Custom plugin</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="mobile-app"> Mobile app</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="hosting"> Hosting &amp; infra</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="seo"> SEO &amp; growth</label>
+              <label class="form-chip"><input type="checkbox" name="type[]" value="other"> Other / not sure</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="brief">In plain English, what are you trying to do? <span class="req">*</span></label>
+            <textarea id="brief" name="brief" required placeholder="E.g. &quot;Rebuild our charity website with a proper donation flow and Gift Aid integration&quot;"></textarea>
+            <div class="hint">Don&rsquo;t worry about jargon. A paragraph is plenty.</div>
+          </div>
+
+          <div class="form-divider">03 &middot; Budget &amp; timing</div>
+          <div class="form-group">
+            <label>Approximate budget <span class="req">*</span></label>
+            <div class="form-chips">
+              <label class="form-chip"><input type="radio" name="budget" value="under-10k"> Under £10k</label>
+              <label class="form-chip"><input type="radio" name="budget" value="10-30k"> £10k &ndash; £30k</label>
+              <label class="form-chip"><input type="radio" name="budget" value="30-60k" checked> £30k &ndash; £60k</label>
+              <label class="form-chip"><input type="radio" name="budget" value="60k-plus"> £60k+</label>
+              <label class="form-chip"><input type="radio" name="budget" value="not-sure"> Not sure yet</label>
+            </div>
+            <div class="hint">Most of our web projects land between £18k and £45k. We&rsquo;ll be honest about whether your budget matches the scope.</div>
+          </div>
+          <div class="form-group">
+            <label>When do you need it live?</label>
+            <div class="form-chips">
+              <label class="form-chip"><input type="radio" name="timeline" value="asap"> ASAP / urgent</label>
+              <label class="form-chip"><input type="radio" name="timeline" value="1-3-months"> 1&ndash;3 months</label>
+              <label class="form-chip"><input type="radio" name="timeline" value="3-6-months"> 3&ndash;6 months</label>
+              <label class="form-chip"><input type="radio" name="timeline" value="flexible"> Flexible</label>
+            </div>
+          </div>
+
+          <div class="form-divider">04 &middot; Anything else</div>
+          <div class="form-group">
+            <label for="how">How did you hear about us?</label>
+            <select id="how" name="how">
+              <option value="">Choose one&hellip;</option>
+              <option value="referral">Referral from a client</option>
+              <option value="google">Google search</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="event">Conference or event</option>
+              <option value="repeat">I&rsquo;ve worked with Sky before</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="honeypot" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <button type="submit" class="btn-primary form-submit">
+            Send enquiry <span class="arrow">→</span>
+          </button>
+          <div class="hint" style="margin-top:14px;text-align:center">By sending this, you agree to our <a href="privacy.html" style="color:var(--brand)">privacy policy</a>. We&rsquo;ll only use your details to reply.</div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>FAQ</span>
+      <h2>Before you send the enquiry.</h2>
+    </div>
+    <div id="faqList" class="faq-wrap">
+      <div class="faq-item open"><div class="faq-head"><div class="faq-q">What should I include in the form?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Share the current website if you have one, what you want to build or fix, the rough deadline, and any must-have integrations. A short but specific brief is enough to start; we can shape the detail together on the first call.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Do I need a full specification before contacting you?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">No. If the idea is early, we can start with discovery and turn it into a written scope. If you already have a specification, we will review it and flag gaps before quoting the build.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">How quickly will you reply?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">We normally reply within one working day. If the request is urgent, include the deadline and the reason, so we can tell you honestly whether the timing is realistic.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Can you give a fixed quote?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Yes, once the scope is clear enough. For complex websites, apps, or plugins, we may recommend a discovery phase first so the fixed quote is based on real requirements rather than guesswork.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Can we talk before completing every detail?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Yes. The form is there to give us useful context, not to make you write a full project document. Send the essentials and we will ask the right follow-up questions.</div></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, Flutter apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="services.html#mobile-apps">Mobile apps</a></li>
+          <li><a href="services.html#seo">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+  <p><strong>We use cookies.</strong> Essential ones run the site. Analytics are optional, your choice. See <a href="cookies.html">Cookies</a>.</p>
+  <div class="actions">
+    <button class="btn-sm btn-reject" data-cookie="reject">Essential only</button>
+    <button class="btn-sm btn-accept" data-cookie="accept">Accept all</button>
+  </div>
+</div>
+
+<script defer src="assets/js/site.js"></script>
+
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+</script>
+</body>
+</html>

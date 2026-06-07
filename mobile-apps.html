@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mobile App Development · iOS &amp; Android · Sky Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+
+/* ---- breadcrumb ---- */
+.crumbs{padding:40px 0 0;font-size:13px;color:var(--ink-dim)}
+.crumbs .sep{margin:0 8px;color:var(--ink-mute)}
+
+/* ---- hero ---- */
+.ph{padding:40px 0 ;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:500;margin-bottom:20px;align-self:flex-start;width:fit-content}
+.ph h1{font-weight:800;font-size:clamp(32px,4vw,55px);letter-spacing:-0.01em;line-height:1.2;margin-bottom:20px}
+.ph-sub{font-size:18px;color:var(--ink-dim);line-height:1.55;max-width:52ch;margin-bottom:28px}
+.ph-ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.ph{grid-template-columns:1fr;padding:32px 0 48px}}
+
+/* ---- trust bar ---- */
+.trust-bar{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.trust-item{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-dim);font-weight:500}
+.trust-item .ti{width:18px;height:18px;border-radius:50%;background:color-mix(in oklab,var(--green) 18%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+
+/* ---- iPhone 15 Pro mockup ---- */
+.phone-wrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  padding:26px 58px 28px 28px;
+  perspective:1200px;
+}
+
+/* outer device shell */
+.iphone{
+  width:clamp(292px,28vw,374px);
+  aspect-ratio:390/844;
+  border-radius:58px;
+  padding:11px;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,0) 16%),
+    linear-gradient(315deg,rgba(0,0,0,.55),rgba(255,255,255,.12) 44%,rgba(0,0,0,.65)),
+    #242528;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    inset 0 0 0 2px rgba(0,0,0,.52),
+    0 42px 120px rgba(0,0,0,.38),
+    0 18px 52px rgba(0,0,0,.28),
+    0 2px 0 rgba(255,255,255,.22);
+  position:relative;
+  flex-shrink:0;
+  transform:rotateX(0.001deg);
+}
+.iphone::before{
+  content:"";
+  position:absolute;
+  left:-4px;
+  top:118px;
+  width:4px;
+  height:34px;
+  border-radius:5px 0 0 5px;
+  background:linear-gradient(180deg,#18191b,#3a3b3e 48%,#111214);
+  box-shadow:
+    0 48px 0 #202124,
+    0 91px 0 #202124;
+}
+.iphone::after{
+  content:"";
+  position:absolute;
+  right:-4px;
+  top:178px;
+  width:4px;
+  height:78px;
+  border-radius:0 5px 5px 0;
+  background:linear-gradient(180deg,#18191b,#3a3b3e 48%,#111214);
+}
+
+/* screen glass */
+.iphone-screen{
+  height:100%;
+  background:#fff;
+  border-radius:47px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(0,0,0,.05),
+    inset 0 2px 8px rgba(255,255,255,.82);
+}
+.iphone-screen::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.13) 22%,transparent 45%),
+    radial-gradient(circle at 76% 0%,rgba(255,255,255,.2),transparent 24%);
+  mix-blend-mode:screen;
+}
+.iphone-screen::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  box-shadow:inset 0 0 34px rgba(0,0,0,.055);
+  border-radius:47px;
+}
+[data-theme="dark"] .iphone-screen{background:#0D0D0F}
+
+/* Dynamic Island */
+.iphone-island{
+  position:absolute;
+  top:18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:118px;
+  height:36px;
+  background:#050506;
+  border-radius:999px;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding-right:12px;
+  gap:7px;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.08),
+    inset 0 -1px 2px rgba(0,0,0,.9),
+    0 1px 1px rgba(255,255,255,.08);
+}
+.iphone-island .cam{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#25308f 0%,#070813 48%,#000 100%);border:1px solid rgba(255,255,255,.08)}
+.iphone-island .face{width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 45% 35%,#3a1a08 0%,#0a0301 70%);border:1px solid rgba(255,255,255,.05)}
+
+/* Status bar */
+.iphone-status{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:25px 28px 8px;
+  height:64px;
+  position:relative;
+  z-index:8;
+  flex:0 0 auto;
+}
+.iphone-status .st-time{font-size:16px;font-weight:700;color:#111;letter-spacing:-0.04em;font-family:var(--sans)}
+[data-theme="dark"] .iphone-status .st-time{color:#fff}
+.iphone-status .st-icons{display:flex;align-items:center;gap:7px;margin-right:1px}
+.iphone-status .st-icons svg{width:15px;height:15px;fill:#111}
+[data-theme="dark"] .iphone-status .st-icons svg{fill:#fff}
+
+/* App content area */
+.iphone-body{
+  padding:0 20px 0;
+  overflow:hidden;
+  position:relative;
+  z-index:5;
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* App nav/header */
+.app-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex:0 0 auto}
+.app-topbar-left{display:flex;flex-direction:column;gap:2px}
+.app-topbar-greeting{font-size:12px;color:#848891;font-weight:600;font-family:var(--sans)}
+[data-theme="dark"] .app-topbar-greeting{color:#777b84}
+.app-topbar-name{font-size:22px;font-weight:800;color:#111;letter-spacing:-0.05em;font-family:var(--heading);line-height:.96}
+[data-theme="dark"] .app-topbar-name{color:#fff}
+.app-topbar-av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--brand) 0%,#1A3BC7 100%);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;font-family:var(--sans);box-shadow:0 8px 18px rgba(46,91,255,.28)}
+
+/* Hero card */
+.app-hero-card{
+  background:linear-gradient(135deg,#315fff 0%,#1937c4 100%);
+  border-radius:26px;
+  padding:23px 24px 22px;
+  margin-bottom:20px;
+  color:#fff;
+  box-shadow:0 14px 34px rgba(46,91,255,.34);
+  position:relative;
+  overflow:hidden;
+  flex:0 0 auto;
+}
+.app-hero-card::before{content:"";position:absolute;top:-46px;right:-38px;width:142px;height:142px;border-radius:50%;background:rgba(255,255,255,0.08)}
+.ahc-label{font-size:12px;text-transform:uppercase;letter-spacing:0.14em;opacity:.68;margin-bottom:10px;font-family:var(--mono);font-weight:600}
+.ahc-amount{font-size:45px;font-weight:800;letter-spacing:-0.055em;line-height:.9;font-family:var(--heading)}
+.ahc-sub{font-size:14px;opacity:.72;margin-top:8px;font-family:var(--sans);font-weight:600}
+.ahc-pills{display:flex;gap:8px;margin-top:18px}
+.ahc-pill{background:rgba(255,255,255,0.16);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:800;font-family:var(--sans);backdrop-filter:blur(4px)}
+.ahc-pill.green{background:rgba(47,178,123,0.34)}
+
+/* Quick stats row */
+.app-stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px;flex:0 0 auto}
+.app-stat-box{background:#F3F4F7;border-radius:20px;padding:17px 9px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+[data-theme="dark"] .app-stat-box{background:#1C1C1E}
+.asb-num{font-size:22px;font-weight:800;letter-spacing:-0.05em;color:#111;font-family:var(--heading);line-height:1}
+[data-theme="dark"] .asb-num{color:#fff}
+.asb-lbl{font-size:11px;color:#777;font-weight:700;margin-top:9px;font-family:var(--sans)}
+
+/* Section label */
+.app-sec-lbl{font-size:14px;font-weight:800;color:#111;letter-spacing:-0.03em;margin-bottom:12px;font-family:var(--sans);flex:0 0 auto}
+[data-theme="dark"] .app-sec-lbl{color:#fff}
+
+/* Appointment rows */
+.app-appt{display:flex;align-items:center;gap:13px;padding:15px 13px;background:#F4F5F8;border-radius:20px;margin-bottom:10px;flex:0 0 auto}
+[data-theme="dark"] .app-appt{background:#1C1C1E}
+.app-appt-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0;font-family:var(--sans)}
+.app-appt-info{flex:1;min-width:0}
+.app-appt-name{font-size:16px;font-weight:800;color:#111;font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.03em}
+[data-theme="dark"] .app-appt-name{color:#fff}
+.app-appt-time{font-size:13px;color:#777;font-family:var(--sans);margin-top:3px;line-height:1.25}
+.app-appt-badge{font-size:12px;font-weight:800;padding:7px 10px;border-radius:10px;flex-shrink:0;font-family:var(--sans)}
+.badge-conf{background:#D1FAE5;color:#065F46}
+.badge-pend{background:#FEF3C7;color:#92400E}
+
+/* Home indicator */
+.iphone-home{
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:7;
+  flex:0 0 auto;
+}
+.iphone-home span{
+  width:144px;
+  height:5px;
+  background:rgba(0,0,0,0.18);
+  border-radius:999px;
+  display:block;
+}
+[data-theme="dark"] .iphone-home span{background:rgba(255,255,255,0.22)}
+
+/* Tab bar */
+.app-tabbar{display:flex;justify-content:space-around;padding:12px 0 5px;border-top:1px solid rgba(0,0,0,0.07);margin-top:auto;flex:0 0 auto}
+[data-theme="dark"] .app-tabbar{border-top-color:rgba(255,255,255,0.07)}
+.app-tab{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.app-tab svg{width:22px;height:22px}
+.app-tab span{font-size:10px;font-family:var(--sans);font-weight:700}
+.app-tab.active svg{color:#2E5BFF}
+.app-tab.active span{color:#2E5BFF}
+.app-tab:not(.active) svg{color:#999}
+.app-tab:not(.active) span{color:#999}
+
+/* floating badges */
+.phone-badge{
+  position:absolute;right:-10px;top:32%;
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:20px;padding:16px 20px;
+  box-shadow:0 20px 54px rgba(0,0,0,0.16);
+  white-space:nowrap;
+  animation:floatBadge 3s ease-in-out infinite;
+  z-index:4;
+}
+.phone-badge2{
+  position:absolute;left:-4px;bottom:24%;
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:20px;padding:16px 20px;
+  box-shadow:0 20px 54px rgba(0,0,0,0.16);
+  white-space:nowrap;
+  animation:floatBadge 3s ease-in-out infinite;
+  animation-delay:1.5s;
+  z-index:4;
+}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.pb-k{font-family:var(--mono);font-size:13px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:8px}
+.pb-v{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-0.03em}
+.pb-d{font-size:14px;color:var(--green);font-weight:700;margin-top:5px}
+@media(max-width:900px){.phone-badge,.phone-badge2{display:none}.phone-wrap{padding:20px 0}.iphone{width:min(88vw,360px)}}
+@media(max-width:420px){.iphone{width:min(94vw,360px);border-radius:50px;padding:10px}.iphone-screen{border-radius:40px}.iphone-status{height:58px;padding:22px 24px 6px}.iphone-island{top:15px;width:108px;height:32px}.iphone-body{padding-left:16px;padding-right:16px}.app-topbar{margin-bottom:14px}.app-topbar-av{width:38px;height:38px}.app-hero-card{padding:18px;margin-bottom:14px}.ahc-amount{font-size:38px}.ahc-pills{margin-top:13px}.app-stats-row{margin-bottom:16px}.app-stat-box{padding:12px 7px}.app-appt{padding:11px 10px;margin-bottom:8px}.app-appt-av{width:36px;height:36px}.app-appt-name{font-size:14px}.app-appt-time{font-size:12px}.app-appt-badge{font-size:10px;padding:6px 8px}.iphone-home{height:34px}}
+
+/* ---- sections ---- */
+.section{padding:80px 0}
+.section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:44px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--line);color:var(--ink-dim);font-size:12px;font-weight:500}
+.section-eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.section h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;max-width:22ch;line-height:1.2}
+.section-sub{font-size:17px;color:var(--ink-dim);max-width:52ch;line-height:1.55}
+
+/* ---- stats band ---- */
+.stats-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;background:var(--bg-card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats-grid > div{padding:12px 24px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px}
+.stats-grid > div:last-child{border-right:0}
+.stat-n{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+.stat-n .u{color:var(--brand);font-weight:500;margin-left:1px}
+.stat-l{font-size:13px;color:var(--ink-dim);letter-spacing:-0.005em}
+@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-grid > div{border-right:0;border-bottom:1px solid var(--line-soft);padding:18px 20px}.stats-grid > div:nth-child(odd){border-right:1px solid var(--line-soft)}.stats-grid > div:nth-last-child(-n+2){border-bottom:0}}
+
+/* ---- framework picker ---- */
+.fw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fw-card{background:var(--bg-card);border:2px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative;transition:all .22s}
+.fw-card.recommended{border-color:var(--brand)}
+.fw-card.recommended::before{content:"RECOMMENDED";position:absolute;top:-11px;left:24px;font-family:var(--mono);font-size:9px;letter-spacing:0.12em;font-weight:700;color:#fff;background:var(--brand);padding:3px 10px;border-radius:4px}
+.fw-logo{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:0}
+.fw-logo svg{width:28px;height:28px}
+.fw-logo.react{background:#20232A}
+.fw-logo.flutter{background:#0553B1}
+.fw-logo.native{background:var(--bg-soft)}
+.fw-card h3{font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:8px}
+.fw-card .fw-sub{font-size:13px;font-family:var(--mono);color:var(--brand);margin-bottom:12px;letter-spacing:0.02em}
+.fw-card p{font-size:14px;color:var(--ink-dim);line-height:1.55;margin-bottom:16px}
+.fw-best{background:var(--bg-soft);border-radius:10px;padding:12px 14px}
+.fw-best-k{font-size:11px;font-weight:600;color:var(--ink);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.06em;font-family:var(--mono)}
+.fw-best-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:5px}
+.fw-best-list li{font-size:12.5px;color:var(--ink-dim);display:flex;align-items:center;gap:6px}
+.fw-best-list li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brand);flex-shrink:0}
+@media(max-width:900px){.fw-grid{grid-template-columns:1fr}}
+
+/* ---- flagship deep dive ---- */
+.flagship{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-card) 100%);border:1px solid var(--line);border-radius:32px;padding:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.flagship::before{content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--brand-tint) 0%,transparent 65%);pointer-events:none}
+.flagship-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:18px;font-family:var(--mono)}
+.flagship h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.03em;line-height:1.04;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.flagship p.lead{font-size:16.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:22px;max-width:52ch}
+.flagship-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-bottom:26px}
+.flagship-feat{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.flagship-feat .ic{width:28px;height:28px;border-radius:8px;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+.flagship-feat .ic svg{width:13px;height:13px;flex-shrink:0}
+.flagship-feat strong{font-weight:600}
+.flagship-feat small{display:block;font-size:12.5px;color:var(--ink-dim);font-weight:400;margin-top:1px}
+.flagship-metrics{display:flex;gap:28px;padding:18px 0 0;border-top:1px dashed var(--line);margin-top:4px;flex-wrap:wrap}
+.flagship-metrics > div{display:flex;flex-direction:column;gap:2px}
+.fm-n{font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.fm-l{font-size:12px;color:var(--ink-mute);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em}
+.flagship-ctas{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.flagship-visual{position:relative;z-index:1}
+@media(max-width:900px){.flagship{grid-template-columns:1fr;padding:36px 24px;gap:32px}.flagship-feats{grid-template-columns:1fr}}
+
+/* ---- flagship mock (proven pattern) ---- */
+.flagship-mock{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-md)}
+.fm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.fm-title{font-size:12px;color:var(--ink-mute);font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase}
+.fm-bar-row{display:flex;flex-direction:column;gap:12px}
+.fm-bar-row .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-dim)}
+.fm-bar-row .lbl strong{color:var(--ink);font-weight:600}
+.fm-bar{height:8px;background:var(--bg-soft);border-radius:4px;overflow:hidden;margin-top:5px}
+.fm-bar .fill{height:100%;background:var(--brand);border-radius:4px}
+.fm-bar .fill.green{background:var(--green)}
+.fm-bar .fill.amber{background:var(--amber)}
+.fm-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-soft);font-size:13px}
+.fm-foot-k{color:var(--ink-dim)}
+.fm-foot-v{color:var(--ink);font-weight:600}
+
+/* ---- types of apps grid ---- */
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app-type{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;transition:all .22s}
+.app-type:hover{border-color:#D3CEC0;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.at-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:0}
+.at-icon svg{width:22px;height:22px;flex-shrink:0}
+.at-icon.blue{background:var(--brand-tint);color:var(--brand)}
+.at-icon.green{background:#DDF2E8;color:#1E8D5E}
+.at-icon.amber{background:var(--amber-tint);color:#C48318}
+.at-icon.purple{background:#ECE4FF;color:#6540C7}
+.at-icon.rose{background:#FFE0E0;color:#C64949}
+.at-icon.slate{background:var(--bg-soft);color:var(--ink-dim)}
+.app-type h3{font-size:17px;font-weight:600;letter-spacing:-0.015em;margin-bottom:8px}
+.app-type p{font-size:13.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:14px}
+.at-tags{display:flex;gap:6px;flex-wrap:wrap}
+.at-tag{font-size:11px;font-family:var(--mono);color:var(--ink-mute);background:var(--bg-soft);padding:3px 8px;border-radius:4px;letter-spacing:0.02em}
+@media(max-width:900px){.apps-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.apps-grid{grid-template-columns:1fr}}
+
+/* ---- process steps ---- */
+.process-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.process-flow::before{content:"";position:absolute;top:27px;left:calc(10% + 14px);right:calc(10% + 14px);height:2px;background:var(--line-soft);z-index:0}
+.pf-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 8px;position:relative;z-index:1}
+.pf-n{width:54px;height:54px;border-radius:50%;background:var(--bg-card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--brand);transition:all .2s}
+.pf-step:hover .pf-n{border-color:var(--brand);background:var(--brand-tint)}
+.pf-label{font-size:13.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.pf-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.5}
+@media(max-width:900px){.process-flow{grid-template-columns:1fr;gap:24px}.process-flow::before{display:none}}
+
+/* ---- caps grid ---- */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cap{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.cap-ic{width:40px;height:40px;border-radius:10px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;color:var(--brand);margin-bottom:16px;font-size:0}
+.cap-ic svg{width:20px;height:20px;flex-shrink:0}
+.cap h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.cap p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+@media(max-width:900px){.caps{grid-template-columns:1fr}}
+
+/* ---- mobile app stack system ---- */
+.app-stack{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.app-stack-card{background:var(--bg-card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow-sm);min-height:320px;display:flex;flex-direction:column;position:relative;overflow:hidden}.app-stack-card::before{content:"";position:absolute;inset:auto -70px -95px auto;width:205px;height:205px;border-radius:50%;background:color-mix(in oklab,var(--brand) 9%,transparent);pointer-events:none}.app-stack-icon{width:52px;height:52px;border-radius:16px;background:var(--ink);color:var(--nav-cta-ink);display:flex;align-items:center;justify-content:center;margin-bottom:22px;box-shadow:0 14px 34px rgba(12,15,24,.12);position:relative}.app-stack-icon svg{width:25px;height:25px}.app-stack-card h3{font-family:var(--heading);font-size:24px;line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;color:var(--ink);position:relative}.app-stack-card p{font-size:15px;line-height:1.62;color:var(--ink-dim);margin:0 0 20px;position:relative;max-width:37ch}.app-logos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;position:relative}.app-logos span,.app-logos img{height:30px;min-width:50px;border:1px solid var(--line-soft);background:var(--bg-soft);border-radius:999px;padding:6px 10px;display:flex;align-items:center;justify-content:center}.app-logos img{width:auto;max-width:82px;object-fit:contain}.app-logos span{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink);letter-spacing:.03em;text-transform:uppercase}
+.app-delivery{margin-top:20px;background:var(--ink);border-radius:24px;padding:28px;color:var(--nav-cta-ink);display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:28px;align-items:center;position:relative;overflow:hidden}.app-delivery::before{content:"";position:absolute;inset:-45% auto auto -10%;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}.app-delivery-copy{position:relative;z-index:1}.app-delivery-copy .mini{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:10px}.app-delivery-copy h3{font-family:var(--heading);font-size:clamp(24px,2.3vw,34px);line-height:1.1;letter-spacing:-.025em;margin:0}.app-delivery-copy p{color:rgba(255,255,255,.68);line-height:1.6;margin:14px 0 0;max-width:42ch}.app-delivery-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.app-delivery-item{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:16px;padding:16px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between}.app-delivery-item svg{width:22px;height:22px;color:#87A2FF;margin-bottom:14px}.app-delivery-item b{display:block;color:#fff;font-size:14px;letter-spacing:-.01em}.app-delivery-item span{display:block;color:rgba(255,255,255,.62);font-size:12.5px;line-height:1.35;margin-top:5px}
+@media(max-width:980px){.app-stack{grid-template-columns:1fr}.app-stack-card{min-height:0}.app-delivery{grid-template-columns:1fr}.app-delivery-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.app-stack-card,.app-delivery{padding:22px;border-radius:20px}.app-delivery-grid{grid-template-columns:1fr}.app-delivery-item{min-height:96px}}
+
+/* ---- spec table ---- */
+.spec{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.spec-row{display:grid;grid-template-columns:220px 1fr;padding:20px 28px;border-bottom:1px solid var(--line-soft);gap:24px;align-items:start}
+.spec-row:last-child{border-bottom:0}
+.spec-k{font-family:var(--mono);font-size:12px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em;padding-top:2px}
+.spec-v{font-size:15px;color:var(--ink);line-height:1.55}
+.spec-v code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px}
+@media(max-width:720px){.spec-row{grid-template-columns:1fr;gap:4px}}
+
+/* ---- faq native override ---- */
+#faqList{max-width:860px;margin:0 auto}
+#faqList .faq-item.open .faq-body{max-height:600px}
+.faq-body-inner a{color:var(--brand);border-bottom:1px solid color-mix(in oklab,var(--brand) 30%,transparent)}
+.faq-body-inner code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px;border:1px solid var(--line-soft)}
+
+/* ---- cta ---- */
+.cta{background:linear-gradient(135deg,var(--brand) 0%,#1A3BC7 100%);color:#fff;border-radius:32px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.08);top:-200px;left:-100px}
+.cta-c{position:relative;z-index:1}
+.cta h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;line-height:1.2;margin:0 auto 20px;max-width:22ch}
+.cta p{opacity:.9;margin-bottom:28px;font-size:17px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.55}
+.cta-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-btn{background:#fff;color:var(--brand);padding:14px 26px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta-ghost{color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;border:1px solid rgba(255,255,255,0.3);white-space:nowrap}
+
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('sky-theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+</head>
+<body>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn active">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item active" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    <div style="display:flex;align-items:center">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+    </div>
+  </div>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <a href="services.html">Services</a><span class="sep">/</span>
+    <span>Mobile Apps</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="ph">
+    <div>
+      <div class="ph-eyebrow"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg> iOS &amp; Android · React Native · Flutter</div>
+      <h1>Apps that ship to both stores. Built once.</h1>
+      <p class="ph-sub">We build iOS and Android apps using React Native or Flutter where a shared codebase makes sense, and native Swift or Kotlin when performance demands it. The backend and the app come from the same team: no handoffs, no integration surprises.</p>
+      <div class="ph-ctas">
+        <a href="start-a-project.html" class="btn-primary">Start your app <span>→</span></a>
+        <a href="#frameworks" class="btn-ghost">Which framework fits?</a>
+      </div>
+      <div class="trust-bar">
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> 30+ apps live on both stores</span>
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Fixed-cost from spec sign-off</span>
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> App + backend, same team</span>
+      </div>
+    </div>
+    <div class="phone-wrap">
+
+      <!-- iPhone 15 Pro mockup -->
+      <div class="iphone">
+        <div class="iphone-screen">
+
+          <!-- Dynamic Island -->
+          <div class="iphone-island">
+            <div class="face"></div>
+            <div class="cam"></div>
+          </div>
+
+          <!-- Status bar -->
+          <div class="iphone-status">
+            <span class="st-time">9:41</span>
+            <div class="st-icons">
+              <!-- Signal -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="16" width="3" height="5" rx="1"/><rect x="6" y="12" width="3" height="9" rx="1"/><rect x="11" y="8" width="3" height="13" rx="1"/><rect x="16" y="4" width="3" height="17" rx="1" opacity=".3"/></svg>
+              <!-- WiFi -->
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm-4.24-2.83a6 6 0 018.48 0l1.42-1.42a8 8 0 00-11.32 0zm-2.83-2.83a10 10 0 0114.14 0l1.42-1.42A12 12 0 004.93 9.5z" fill-rule="evenodd"/></svg>
+              <!-- Battery -->
+              <svg viewBox="0 0 28 14" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="1" width="24" height="12" rx="3" stroke="currentColor" stroke-width="1.2" fill="none" style="fill:none;stroke:currentFill"/><rect x="25" y="4" width="2" height="6" rx="1"/><rect x="1.5" y="2.5" width="19" height="9" rx="2"/></svg>
+            </div>
+          </div>
+
+          <!-- App body -->
+          <div class="iphone-body">
+
+            <!-- Top bar -->
+            <div class="app-topbar">
+              <div class="app-topbar-left">
+                <span class="app-topbar-greeting">Good morning <svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11V5a1.7 1.7 0 0 1 3.4 0v5"/><path d="M10.4 10V4a1.7 1.7 0 0 1 3.4 0v6"/><path d="M13.8 10V6a1.7 1.7 0 0 1 3.4 0v7"/><path d="M7 11 5.7 9.7a1.7 1.7 0 0 0-2.4 2.4l4.5 4.5A7 7 0 0 0 20 12"/><path d="M3 4 1.5 2.5"/><path d="M21 5l1.5-1.5"/></svg></span>
+                <span class="app-topbar-name">CliniqBook</span>
+              </div>
+              <div class="app-topbar-av">SK</div>
+            </div>
+
+            <!-- Hero card -->
+            <div class="app-hero-card">
+              <div class="ahc-label">March 2026 · Revenue</div>
+              <div class="ahc-amount">8,400</div>
+              <div class="ahc-sub">3 practitioners · 2 locations</div>
+              <div class="ahc-pills">
+                <span class="ahc-pill">124 bookings</span>
+                <span class="ahc-pill green">↑ 18%</span>
+              </div>
+            </div>
+
+            <!-- Stats row -->
+            <div class="app-stats-row">
+              <div class="app-stat-box">
+                <div class="asb-num">18</div>
+                <div class="asb-lbl">Available</div>
+              </div>
+              <div class="app-stat-box">
+                <div class="asb-num">2.4%</div>
+                <div class="asb-lbl">No-shows</div>
+              </div>
+              <div class="app-stat-box">
+                <div class="asb-num">4.9<svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.6Z"/></svg></div>
+                <div class="asb-lbl">Rating</div>
+              </div>
+            </div>
+
+            <!-- Appointments -->
+            <div class="app-sec-lbl">Today's appointments</div>
+
+            <div class="app-appt">
+              <div class="app-appt-av" style="background:linear-gradient(135deg,#2E5BFF,#1A3BC7)">SM</div>
+              <div class="app-appt-info">
+                <div class="app-appt-name">Sarah Mitchell</div>
+                <div class="app-appt-time">Consultation · 14:00</div>
+              </div>
+              <span class="app-appt-badge badge-conf">Confirmed</span>
+            </div>
+
+            <div class="app-appt">
+              <div class="app-appt-av" style="background:linear-gradient(135deg,#6540C7,#4B2FA0)">JL</div>
+              <div class="app-appt-info">
+                <div class="app-appt-name">James Lee</div>
+                <div class="app-appt-time">Follow-up · 15:30</div>
+              </div>
+              <span class="app-appt-badge badge-pend">Pending</span>
+            </div>
+
+            <div class="app-appt">
+              <div class="app-appt-av" style="background:linear-gradient(135deg,#1E8D5E,#147A50)">RA</div>
+              <div class="app-appt-info">
+                <div class="app-appt-name">Rania Al-Hassan</div>
+                <div class="app-appt-time">New patient · 16:00</div>
+              </div>
+              <span class="app-appt-badge badge-conf">Confirmed</span>
+            </div>
+
+            <!-- Tab bar -->
+            <div class="app-tabbar">
+              <div class="app-tab active">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                <span>Home</span>
+              </div>
+              <div class="app-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Bookings</span>
+              </div>
+              <div class="app-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Analytics</span>
+              </div>
+              <div class="app-tab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" xmlns="http://www.w3.org/2000/svg"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <span>Profile</span>
+              </div>
+            </div>
+
+          </div><!-- /iphone-body -->
+
+          <!-- Home indicator -->
+          <div class="iphone-home"><span></span></div>
+
+        </div><!-- /iphone-screen -->
+      </div><!-- /iphone -->
+
+      <!-- Floating badges -->
+      <div class="phone-badge">
+        <div class="pb-k">Live on</div>
+        <div class="pb-v">App Store &amp; Play</div>
+        <div class="pb-d"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Both stores approved</div>
+      </div>
+      <div class="phone-badge2">
+        <div class="pb-k">Framework</div>
+        <div class="pb-v">React Native</div>
+        <div class="pb-d">iOS + Android · one build</div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="shell">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-n">30<span class="u">+</span></div>
+        <div class="stat-l">Apps shipped to both stores</div>
+      </div>
+      <div>
+        <div class="stat-n">2</div>
+        <div class="stat-l">Platforms iOS &amp; Android, one build</div>
+      </div>
+      <div>
+        <div class="stat-n">3</div>
+        <div class="stat-l">Frameworks React Native, Flutter, Native</div>
+      </div>
+      <div>
+        <div class="stat-n">1</div>
+        <div class="stat-l">Team for app + backend no handoffs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FRAMEWORK PICKER -->
+<section class="section" id="frameworks">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Framework</span>
+      <h2>The right framework for your app.</h2>
+      <p class="section-sub">We don't have a preferred framework we push regardless of your needs. We recommend based on your app's performance requirements, timeline, and budget.</p>
+    </div>
+
+    <div class="fw-grid">
+      <div class="fw-card recommended">
+        <div class="fw-logo react">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="2.5" fill="#61DAFB"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="#61DAFB" stroke-width="1.5" fill="none" transform="rotate(120 12 12)"/></svg>
+        </div>
+        <h3>React Native</h3>
+        <div class="fw-sub">JavaScript · TypeScript</div>
+        <p>Write once, ship to iOS and Android with near-native performance. Huge ecosystem, fast iteration, and easy web skill reuse. Our most-used framework.</p>
+        <div class="fw-best">
+          <div class="fw-best-k">Best for</div>
+          <ul class="fw-best-list">
+            <li>Business apps &amp; dashboards</li>
+            <li>E-commerce &amp; booking platforms</li>
+            <li>Social &amp; community platforms</li>
+            <li>Apps that need web team involvement</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fw-card">
+        <div class="fw-logo flutter">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 2L3 12.5l3.5 3.5 10-10L13.5 2z" fill="#47C5FB"/><path d="M13.5 12.5L9.5 16.5l4 4 7-7-4-4-3 3z" fill="#00569E"/><path d="M9.5 16.5l4 4 4-4-4-4-4 4z" fill="#47C5FB" opacity=".6"/></svg>
+        </div>
+        <h3>Flutter</h3>
+        <div class="fw-sub">Dart · Google</div>
+        <p>Pixel-perfect UI on both platforms from a single Dart codebase. Excellent for highly custom designs and apps where visual consistency across platforms is critical.</p>
+        <div class="fw-best">
+          <div class="fw-best-k">Best for</div>
+          <ul class="fw-best-list">
+            <li>Custom-designed UI with animations</li>
+            <li>Apps with complex visual interactions</li>
+            <li>Fintech &amp; healthcare UIs</li>
+            <li>When pixel parity between platforms matters</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fw-card">
+        <div class="fw-logo native">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--ink-dim)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/></svg>
+        </div>
+        <h3>Native</h3>
+        <div class="fw-sub">Swift · Kotlin</div>
+        <p>Pure Swift for iOS, Kotlin for Android. Maximum performance, full platform API access, smallest footprint. Only recommended when the performance or hardware requirements demand it.</p>
+        <div class="fw-best">
+          <div class="fw-best-k">Best for</div>
+          <ul class="fw-best-list">
+            <li>Real-time video / AR / camera apps</li>
+            <li>Apps with deep OS integration</li>
+            <li>High-frequency trading or sensor apps</li>
+            <li>When budget allows separate iOS + Android builds</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:20px 28px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="3"/></svg>
+      <p style="font-size:14.5px;color:var(--ink-dim);line-height:1.5;margin:0;flex:1">Not sure which fits? <strong style="color:var(--ink)">Tell us what you're building</strong> in a free 30-minute scope call and we'll give you an honest recommendation: including whether you need an app at all, or whether a progressive web app would serve you better.</p>
+      <a href="start-a-project.html" class="btn-primary" style="white-space:nowrap">Book scope call <span>→</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHAT WE BUILD -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>What we build</span>
+      <h2>Six app categories we know well.</h2>
+      <p class="section-sub">Thirty-plus apps across six verticals we've solved the hard problems in each category before. You get patterns that work, not experiments on your budget.</p>
+    </div>
+
+    <div class="apps-grid">
+      <div class="app-type">
+        <div class="at-icon blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Charity &amp; Donation</h3>
+        <p>Native donation flows with Gift Aid declaration, campaign management, push notifications for donor milestones, and integration with SkyDonate or Stripe. Built for UK charities, mosques, and nonprofits.</p>
+        <div class="at-tags">
+          <span class="at-tag">Gift Aid</span>
+          <span class="at-tag">Stripe</span>
+          <span class="at-tag">Push notifications</span>
+          <span class="at-tag">Offline-first</span>
+        </div>
+      </div>
+
+      <div class="app-type">
+        <div class="at-icon green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3>Booking &amp; Appointments</h3>
+        <p>Clinic, salon, and service booking apps with real-time availability, push reminders, Stripe deposits, and staff management. Syncs with the Sky Booking plugin or your existing calendar system.</p>
+        <div class="at-tags">
+          <span class="at-tag">Calendar sync</span>
+          <span class="at-tag">Push reminders</span>
+          <span class="at-tag">Payments</span>
+        </div>
+      </div>
+
+      <div class="app-type">
+        <div class="at-icon amber">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </div>
+        <h3>E-commerce &amp; Retail</h3>
+        <p>WooCommerce-backed mobile shop with native checkout, Apple Pay, Google Pay, product browsing, push promotions, and loyalty features. Offline browsing with sync on reconnect.</p>
+        <div class="at-tags">
+          <span class="at-tag">WooCommerce</span>
+          <span class="at-tag">Apple Pay</span>
+          <span class="at-tag">Google Pay</span>
+          <span class="at-tag">Loyalty</span>
+        </div>
+      </div>
+
+      <div class="app-type">
+        <div class="at-icon purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3>Learning &amp; Training</h3>
+        <p>Course delivery apps with video lessons, progress tracking, certificate generation, and offline content. Integrated with your LMS or WordPress with WooCommerce for course sales.</p>
+        <div class="at-tags">
+          <span class="at-tag">Video</span>
+          <span class="at-tag">Offline content</span>
+          <span class="at-tag">Certificates</span>
+          <span class="at-tag">Progress</span>
+        </div>
+      </div>
+
+      <div class="app-type">
+        <div class="at-icon rose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Community &amp; Membership</h3>
+        <p>Member-only apps with authentication, profiles, forums, messaging, events, and subscription-gated content. Built on your existing WordPress membership plugin or a custom REST API backend.</p>
+        <div class="at-tags">
+          <span class="at-tag">Auth</span>
+          <span class="at-tag">Messaging</span>
+          <span class="at-tag">Events</span>
+          <span class="at-tag">Subscriptions</span>
+        </div>
+      </div>
+
+      <div class="app-type">
+        <div class="at-icon slate">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>Business &amp; Internal Tools</h3>
+        <p>Field team apps, admin dashboards, reporting tools, and CRM companions. Replace spreadsheets and paper-based processes with a purpose-built app that talks to your existing backend.</p>
+        <div class="at-tags">
+          <span class="at-tag">Offline-first</span>
+          <span class="at-tag">REST API</span>
+          <span class="at-tag">Reporting</span>
+          <span class="at-tag">Roles</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- WHAT'S INCLUDED -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>What's included</span>
+      <h2>Design to App Store: quoted to scope.</h2>
+      <p class="section-sub">Every app engagement is scoped before build starts, with the quote based on features, integrations, backend needs and store submission requirements.</p>
+    </div>
+
+    <div class="flagship">
+      <div>
+        <div class="flagship-tag"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg> Full-scope delivery</div>
+        <h3>App development the way it should work.</h3>
+        <p class="lead">You talk to the engineer writing your code. The same team that designs the screen builds the component, wires the API, and submits the binary to the store. One point of accountability from spec to live.</p>
+
+        <div class="flagship-feats">
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div><strong>UI/UX design in Figma</strong><small>Wireframes → high-fidelity → dev handoff</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <div><strong>Cross-platform build</strong><small>iOS + Android from a single codebase</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <div><strong>Backend / API</strong><small>WordPress REST, custom Node, or Supabase</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </div>
+            <div><strong>Push notifications</strong><small>FCM + APNs: transactional and marketing</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/></svg>
+            </div>
+            <div><strong>Store submission</strong><small>App Store &amp; Play Store we handle the review</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div><strong>Security &amp; auth</strong><small>JWT / OAuth2, biometric login, encrypted storage</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/><path d="M1 12s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/><path d="M1 18s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/></svg>
+            </div>
+            <div><strong>Offline-first architecture</strong><small>AsyncStorage / SQLite works without signal</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div><strong>Analytics + crash reporting</strong><small>Firebase Analytics, Sentry, custom events</small></div>
+          </div>
+        </div>
+
+        <div class="flagship-metrics">
+          <div><div class="fm-n">30<span style="color:var(--brand)">+</span></div><div class="fm-l">Apps shipped</div></div>
+          <div><div class="fm-n">2</div><div class="fm-l">Stores covered</div></div>
+          <div><div class="fm-n">Fixed</div><div class="fm-l">Cost from spec</div></div>
+        </div>
+
+        <div class="flagship-ctas">
+          <a href="start-a-project.html" class="btn-primary">Start your app <span>→</span></a>
+          <a href="index.html#process" class="btn-ghost">Our process</a>
+        </div>
+      </div>
+
+      <div class="flagship-visual">
+        <div class="flagship-mock">
+          <div class="fm-head">
+            <div>
+              <div class="fm-title">Project tracker · live</div>
+              <div style="font-size:17px;font-weight:600;letter-spacing:-0.015em;margin-top:4px;color:var(--ink)">CharityApp · iOS + Android</div>
+            </div>
+            <span style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;background:color-mix(in oklab,var(--green) 14%,transparent);color:var(--green)"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/></svg> In build</span>
+          </div>
+          <div class="fm-bar-row">
+            <div>
+              <div class="lbl"><span>Design &amp; Figma handoff</span><strong><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Done</strong></div>
+              <div class="fm-bar"><div class="fill green" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="lbl"><span>Core screens &amp; navigation</span><strong><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Done</strong></div>
+              <div class="fm-bar"><div class="fill green" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="lbl"><span>API integration &amp; auth</span><strong>80%</strong></div>
+              <div class="fm-bar"><div class="fill" style="width:80%"></div></div>
+            </div>
+            <div>
+              <div class="lbl"><span>Push notifications</span><strong>60%</strong></div>
+              <div class="fm-bar"><div class="fill amber" style="width:60%"></div></div>
+            </div>
+            <div>
+              <div class="lbl"><span>Store submission</span><strong>Pending</strong></div>
+              <div class="fm-bar"><div class="fill" style="width:10%;opacity:0.3"></div></div>
+            </div>
+          </div>
+          <div class="fm-foot">
+            <span class="fm-foot-k">Platform</span>
+            <span class="fm-foot-v">React Native · iOS + Android</span>
+          </div>
+          <div class="fm-foot" style="border-top:0;padding-top:4px">
+            <span class="fm-foot-k">Weekly staging demo</span>
+            <span class="fm-foot-v" style="color:var(--green)">Thursday 3pm <svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PROCESS -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Process</span>
+      <h2>From idea to both stores in five stages.</h2>
+      <p class="section-sub">Every app engagement follows the same structured path so you always know where things stand and what comes next.</p>
+    </div>
+
+    <div class="process-flow">
+      <div class="pf-step">
+        <div class="pf-n">01</div>
+        <div class="pf-label">Scope call</div>
+        <div class="pf-desc">Free 30 minutes. We assess whether you need an app, which platform, which framework, and give you a ballpark. No pitch deck honest answers.</div>
+      </div>
+      <div class="pf-step">
+        <div class="pf-n">02</div>
+        <div class="pf-label">Spec &amp; design</div>
+        <div class="pf-desc">Screen-by-screen wireframes, then high-fidelity Figma designs. User flows, edge cases, component library. You approve before any code is written.</div>
+      </div>
+      <div class="pf-step">
+        <div class="pf-n">03</div>
+        <div class="pf-label">Build</div>
+        <div class="pf-desc">Weekly staging builds you can install on your device. Shared Linear board. You see and test every screen before we move on. Fixed cost from spec sign-off.</div>
+      </div>
+      <div class="pf-step">
+        <div class="pf-n">04</div>
+        <div class="pf-label">QA &amp; testing</div>
+        <div class="pf-desc">Device testing across iOS and Android, performance profiling, accessibility audit, crash monitoring setup, and App Store / Play Store metadata preparation.</div>
+      </div>
+      <div class="pf-step">
+        <div class="pf-n">05</div>
+        <div class="pf-label">Ship &amp; support</div>
+        <div class="pf-desc">We handle both store submissions including any review rejections. 30-day bug warranty post-launch. Optional ongoing retainer for updates and new features.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CAPABILITIES -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Technical capabilities</span>
+      <h2>The hard problems we've solved before.</h2>
+      <p class="section-sub">Every mobile category has its own set of tricky integrations. Here's where we have deep, proven experience.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <h3>Payments &amp; In-App Purchase</h3>
+        <p>Stripe, Apple Pay, Google Pay, GoCardless Direct Debit, and Apple/Google in-app purchases. Recurring subscriptions with smart retry. Deposit flows for bookings. PCI-compliant tokenisation: card data never touches your server.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <h3>Push Notifications</h3>
+        <p>FCM (Firebase Cloud Messaging) for Android and APNs for iOS. Rich notifications with images and action buttons. Deep-link routing from notification tap directly to the relevant screen. Segmented campaigns via your backend or Mailchimp.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/><path d="M1 12s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/><path d="M1 18s2-2 5-2 5 2 5 2 2-2 5-2 5 2 5 2"/></svg>
+        </div>
+        <h3>Offline-First</h3>
+        <p>AsyncStorage, SQLite via WatermelonDB, and Redux Persist for optimistic UI with background sync. Field workers, charity collectors, and clinic staff use apps in areas with no signal: your app should still work.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3>Auth &amp; Security</h3>
+        <p>JWT, OAuth2, Apple Sign In, Google Sign In, biometric authentication (Face ID / Touch ID / fingerprint). Secure Enclave storage for tokens. Two-factor via SMS or TOTP authenticator app. Role-based access within the app.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3>Maps &amp; Location</h3>
+        <p>Google Maps and MapBox integration for salon locators, service area maps, and delivery tracking. Background geolocation for field team apps. Geo-fencing for proximity triggers and location-based push notifications.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </div>
+        <h3>Backend Integration</h3>
+        <p>WordPress REST API, custom Node/Express APIs, Supabase, Firebase, and GraphQL. We build the backend alongside the app: no integration bottleneck between two separate teams. Shared Postman collections and auto-generated TypeScript types from your API schema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TECH STACK -->
+<section class="section" style="padding-top:0">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Stack</span>
+      <h2>Tools we ship with every day.</h2>
+      <p class="section-sub">The mobile stack is chosen around the product: one codebase when speed matters, native code where the device integration needs it, and a backend that is built alongside the app.</p>
+    </div>
+    <div class="app-stack">
+      <article class="app-stack-card">
+        <div class="app-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Cross-platform app build.</h3>
+        <p>React Native or Flutter when one maintainable codebase can serve iOS and Android without sacrificing the core customer experience.</p>
+        <div class="app-logos"><img src="assets/logos/tech/react.svg" alt="" loading="lazy"><img src="assets/logos/tech/flutter.svg" alt="" loading="lazy"><img src="assets/logos/tech/typescript.svg" alt="" loading="lazy"><span>Swift</span><span>Kotlin</span></div>
+      </article>
+      <article class="app-stack-card">
+        <div class="app-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 7v10a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V7"/><path d="M9 11h6M9 15h4M10 4h4"/></svg></div>
+        <h3>Backend and payment flows.</h3>
+        <p>WordPress REST, custom APIs, Stripe, subscriptions and secure media storage connected by the same team building the app interface.</p>
+        <div class="app-logos"><img src="assets/logos/tech/wordpress.svg" alt="" loading="lazy"><img src="assets/logos/tech/stripe.svg" alt="" loading="lazy"><img src="assets/logos/tech/amazons3.svg" alt="" loading="lazy"><span>REST</span></div>
+      </article>
+      <article class="app-stack-card">
+        <div class="app-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><path d="M4 4h16v16H4z"/></svg></div>
+        <h3>Release and feedback loop.</h3>
+        <p>Design, sprint planning, CI, crash reporting and analytics are wired in from day one so launches are controlled and improvements are visible.</p>
+        <div class="app-logos"><img src="assets/logos/tech/figma.svg" alt="" loading="lazy"><img src="assets/logos/tech/githubactions.svg" alt="" loading="lazy"><img src="assets/logos/tech/sentry.svg" alt="" loading="lazy"><img src="assets/logos/tech/linear.svg" alt="" loading="lazy"></div>
+      </article>
+    </div>
+
+    <div class="app-delivery">
+      <div class="app-delivery-copy">
+        <div class="mini">App delivery layer</div>
+        <h3>Prototype, build, submit and support.</h3>
+        <p>We handle the parts around the code as well: store assets, TestFlight builds, Play Console setup, analytics events and the first post-launch fixes.</p>
+      </div>
+      <div class="app-delivery-grid">
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H4z"/><path d="M8 20h8M10 16v4M14 16v4"/></svg><b>Prototype</b><span>Figma flows before code.</span></div>
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>API contract</b><span>Shared schemas and typed responses.</span></div>
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><path d="M4 4h16v16H4z"/></svg><b>QA devices</b><span>Real iOS and Android checks.</span></div>
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4z"/><path d="m9 12 2 2 4-5"/></svg><b>Store prep</b><span>Listings, review notes and builds.</span></div>
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg><b>Analytics</b><span>Events that show what users do.</span></div>
+        <div class="app-delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Support</b><span>Launch warranty and update path.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES SPEC -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Deliverables</span>
+      <h2>What you get at the end of every build.</h2>
+    </div>
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-k">Design</div>
+        <div class="spec-v">Full Figma file: wireframes, hi-fi screens, component library, auto-layout, dev-mode spec with spacing, fonts, and colour tokens</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Source code</div>
+        <div class="spec-v">Private GitHub repository full source, branching strategy, commit history, README with local setup instructions</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">iOS app</div>
+        <div class="spec-v">Signed <code>.ipa</code> submitted to App Store Connect we handle certificates, provisioning profiles, and review correspondence</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Android app</div>
+        <div class="spec-v">Signed <code>.aab</code> (Android App Bundle) submitted to Google Play Console internal test → closed test → production release track</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Backend / API</div>
+        <div class="spec-v">Deployed and documented REST API Postman collection, endpoint reference, authentication guide, and database schema</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">CI/CD pipeline</div>
+        <div class="spec-v">GitHub Actions workflow for automated builds push to <code>main</code> triggers TestFlight + Play internal track distribution automatically</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Monitoring</div>
+        <div class="spec-v">Sentry crash reporting, Firebase Analytics event schema, and uptime monitoring on the backend all configured and tested before launch</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Documentation</div>
+        <div class="spec-v">Loom walkthrough for your team, admin guide for any CMS content management, and a release checklist for future updates</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Bug warranty</div>
+        <div class="spec-v">30-day post-launch bug warranty included anything that doesn't work as specced is fixed at no extra cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>FAQ</span>
+      <h2>Questions we get every week.</h2>
+    </div>
+
+    <div id="faqList" class="faq-wrap">
+
+      <div class="faq-item open">
+        <div class="faq-head">
+          <div class="faq-q">How long does it take to build a mobile app?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">It depends on scope, but a well-scoped React Native app with a straightforward feature set typically takes 10–16 weeks from spec sign-off to App Store approval. More complex apps with custom backends, multiple user roles, payments, and offline support run 20–28 weeks. We publish a week-by-week build plan at the start of every project so you always know what week we're on and what's coming next.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Do I need a separate iOS and Android developer account?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes you'll need an Apple Developer account and a Google Play Developer account. These must be registered to your organisation, not ours, so you own the app permanently. We guide you through the registration process and then handle all the store configuration, screenshots, metadata, and binary submissions on your behalf.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Do you build the backend too, or just the app?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Both and this is one of our biggest advantages. The same team builds your API and your app, so there's no "integration phase" where two separate contractors argue about who broke the contract. If you already have a working backend (WordPress REST, Supabase, Firebase, etc.) we can integrate with that. If not, we design and build the API as part of the same engagement.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">What happens if the App Store rejects my app?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Store rejections are part of the process especially for first-time publishers. We handle the review correspondence, prepare the responses, make any required changes, and resubmit. Apple rejections for policy reasons (in-app purchases, privacy declarations, content policies) are common and we know exactly how to resolve them. This is included in the project cost, not billed as extra work.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Can you update the app after launch?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes. We offer a monthly retainer for ongoing development new features, OS version updates (Apple and Google release OS updates annually that occasionally require app changes), and bug fixes beyond the 30-day warranty. Retainer clients also get priority scheduling, so new feature work begins quickly rather than joining a new project queue.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Do I own the code at the end?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Completely. You receive the full source code in a private GitHub repository under your organisation's account. We don't retain any licence, resale rights, or ongoing access after handoff unless you want ongoing maintenance. The Figma design files, App Store assets, and all documentation are also transferred to you in full.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">How do you quote a mobile app?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">We quote after we understand the feature set, backend, payment flows, native integrations and store submission requirements. Book a free scope call and we'll give you a realistic quote path without publishing generic public packages.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Can you integrate with our existing WordPress site?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes this is one of our specialisms. WordPress REST API integration is well-understood territory for us. We can build the app against your existing WooCommerce store, membership plugin, or custom CPTs. If your WordPress setup isn't yet API-ready we can extend it as part of the project. We also build SkyDonate-integrated charity apps where the mobile app is the donor-facing companion to the WordPress donation platform.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="section">
+  <div class="shell">
+    <div class="cta">
+      <div class="cta-c">
+        <h2>Ready to ship your app to both stores?</h2>
+        <p>Book a free 30-minute scope call. We'll assess your requirements, recommend the right framework, and give you a realistic budget: no pitch, no pressure.</p>
+        <div class="cta-ctas">
+          <a href="start-a-project.html" class="cta-btn">Book a scope call <span>→</span></a>
+          <a href="services.html" class="cta-ghost">View all services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, Flutter apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="services.html#seo">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="assets/js/site.js"></script>
+
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+</script>
+</body>
+</html>

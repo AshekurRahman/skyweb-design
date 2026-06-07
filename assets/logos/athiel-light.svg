@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 92" role="img" aria-label="Athiel">
+  <g fill="#111827">
+    <!-- A -->
+    <path d="M0 88 L28 4 L56 88 L46 88 L28 34 L10 88Z M12 64 L44 64 L44 74 L12 74Z"/>
+    <!-- T -->
+    <path d="M60 4 L114 4 L114 16 L93 16 L93 88 L81 88 L81 16 L60 16Z"/>
+    <!-- Decorated H — left leg curves right at base, 3 dots above crossbar -->
+    <path d="M120 4 L132 4 L132 82 Q132 90 140 90 L150 90 L150 80 L142 80 Q144 80 144 76 L144 4 Z" />
+    <path d="M168 4 L180 4 L180 88 L168 88Z"/>
+    <path d="M132 44 L180 44 L180 56 L132 56Z"/>
+    <!-- 3 dots -->
+    <circle cx="156" cy="12" r="5.5"/>
+    <circle cx="144" cy="26" r="5.5"/>
+    <circle cx="168" cy="26" r="5.5"/>
+    <!-- I -->
+    <path d="M190 4 L202 4 L202 88 L190 88Z"/>
+    <!-- E -->
+    <path d="M212 4 L264 4 L264 16 L224 16 L224 40 L260 40 L260 52 L224 52 L224 76 L264 76 L264 88 L212 88Z"/>
+    <!-- L -->
+    <path d="M274 4 L286 4 L286 76 L328 76 L328 88 L274 88Z"/>
+  </g>
+</svg>

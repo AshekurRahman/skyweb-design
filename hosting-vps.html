@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud VPS Hosting · Sky Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+
+/* ---- base ---- */
+.crumbs{padding:40px 0 0;font-size:13px;color:var(--ink-dim)}
+.crumbs .sep{margin:0 8px;color:var(--ink-mute)}
+
+/* ---- hero ---- */
+.ph{padding:24px 0 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:500;margin-bottom:20px;align-self:flex-start;width:fit-content}
+.ph h1{font-weight:800;font-size:clamp(32px,4vw,55px);letter-spacing:-0.01em;line-height:1.2;margin-bottom:20px}
+.ph-sub{font-size:18px;color:var(--ink-dim);line-height:1.55;max-width:52ch;margin-bottom:28px}
+.ph-ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.ph{grid-template-columns:1fr;padding:32px 0 40px}}
+
+/* ---- trust bar ---- */
+.trust-bar{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px}
+.trust-item{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-dim);font-weight:500}
+.trust-item .ti{width:18px;height:18px;border-radius:50%;background:color-mix(in oklab,var(--green) 18%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+
+/* ---- server card (hero visual) ---- */
+.server-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:14px}
+.sc-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.sc-title-k{font-family:var(--mono);font-size:10px;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:3px}
+.sc-title{font-size:15px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.sc-badge{font-family:var(--mono);font-size:10px;letter-spacing:0.06em;color:var(--green);background:color-mix(in oklab,var(--green) 12%,transparent);padding:4px 9px;border-radius:6px;display:inline-flex;align-items:center;gap:5px}
+.sc-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}
+.sc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sc-stat{background:var(--bg-soft);border-radius:10px;padding:10px 12px}
+.sc-stat-k{font-family:var(--mono);font-size:9.5px;letter-spacing:0.07em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:4px}
+.sc-stat-v{font-size:20px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1}
+.sc-stat-v small{font-size:11px;color:var(--green);font-weight:500;margin-left:3px}
+.sc-meter-lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-dim);margin-bottom:4px}
+.sc-meter-lbl strong{color:var(--ink)}
+.sc-bar{height:6px;background:var(--bg-soft);border-radius:3px;overflow:hidden;margin-bottom:8px}
+.sc-bar:last-of-type{margin-bottom:0}
+.sc-bar .fill{height:100%;border-radius:3px}
+.sc-bar .fill.g{background:var(--green)}
+.sc-bar .fill.a{background:var(--amber)}
+.sc-bar .fill.b{background:var(--brand)}
+.sc-foot{display:flex;justify-content:space-between;font-size:12.5px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.sc-foot-k{color:var(--ink-dim)}
+.sc-foot-v{color:var(--ink);font-weight:600}
+
+/* ---- sections ---- */
+.section{padding:80px 0}
+.section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:44px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--line);color:var(--ink-dim);font-size:12px;font-weight:500}
+.section-eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.section h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;max-width:22ch;line-height:1.2}
+.section-sub{font-size:17px;color:var(--ink-dim);max-width:52ch;line-height:1.55}
+#vps-plans,#dedicated-plans{padding:56px 0 42px}
+#vps-plans .section-head,#dedicated-plans .section-head{margin-bottom:28px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}
+.feat-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;flex-shrink:0}
+.feat-ic svg{width:20px;height:20px;display:block;flex-shrink:0}
+.feat-ic.blue{background:var(--brand-tint);color:var(--brand)}
+.feat-ic.green{background:#DDF2E8;color:#1E8D5E}
+.feat-ic.amber{background:var(--amber-tint);color:#C48318}
+.feat-ic.purple{background:#ECE4FF;color:#6540C7}
+.feat-ic.rose{background:#FFE0E0;color:#C64949}
+.feat-ic.slate{background:var(--bg-soft);color:var(--ink-dim)}
+.feat h3{font-size:17px;font-weight:600;letter-spacing:-0.01em;margin:0 0 8px;color:var(--ink)}
+.feat p{font-size:14px;color:var(--ink-dim);line-height:1.55;margin:0}
+@media(max-width:900px){.feat-grid{grid-template-columns:1fr}}
+
+.process-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.process-flow::before{content:"";position:absolute;top:32px;left:9%;right:9%;height:2px;background:linear-gradient(90deg,var(--brand),color-mix(in oklab,var(--brand) 40%,var(--line)));border-radius:999px;opacity:.35;pointer-events:none}
+.pf-step{position:relative;background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:22px 18px 20px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;min-height:190px}
+.pf-n{width:36px;height:36px;border-radius:12px;background:var(--ink);color:var(--nav-cta-ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.04em;position:relative;z-index:1;box-shadow:0 0 0 8px var(--bg-card)}
+.pf-label{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em;line-height:1.25}
+.pf-desc{font-size:13px;color:var(--ink-dim);line-height:1.55}
+.pf-step:nth-child(2) .pf-n,.pf-step:nth-child(4) .pf-n{background:var(--brand);color:#fff}
+.pf-step:nth-child(3) .pf-n{background:var(--amber);color:#111}
+@media(max-width:1100px){.process-flow{grid-template-columns:repeat(2,1fr)}.process-flow::before{display:none}.pf-step{min-height:0}}
+@media(max-width:640px){.process-flow{grid-template-columns:1fr}.pf-step{padding:18px}.pf-n{width:34px;height:34px}}
+
+/* ---- stats band ---- */
+.stats-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;background:var(--bg-card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats-grid > div{padding:12px 24px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px}
+.stats-grid > div:last-child{border-right:0}
+.stat-n{font-size:clamp(28px,3.2vw,40px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+.stat-n .u{color:var(--brand);font-weight:500;margin-left:1px}
+.stat-l{font-size:13px;color:var(--ink-dim)}
+@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-grid > div{border-right:0;border-bottom:1px solid var(--line-soft);padding:18px 20px}.stats-grid > div:nth-child(odd){border-right:1px solid var(--line-soft)}.stats-grid > div:nth-last-child(-n+2){border-bottom:0}}
+
+/* ============================
+   HOSTING PLAN CARDS
+   ============================ */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.plan-card{background:var(--bg-card);border:2px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:all .22s;position:relative}
+.plan-card:hover{border-color:#D3CEC0;box-shadow:var(--shadow-md)}
+.plan-card.popular{border-color:var(--brand)}
+.plan-card.popular::before{content:"MOST POPULAR";position:absolute;top:0;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:9px;letter-spacing:0.14em;font-weight:700;color:#fff;background:var(--brand);padding:4px 14px;border-radius:0 0 8px 8px}
+.plan-header{padding:28px 28px 20px}
+.plan-name{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:6px;color:var(--ink)}
+.plan-desc{font-size:13.5px;color:var(--ink-dim);line-height:1.5;margin-bottom:18px}
+.plan-price{display:flex;align-items:flex-end;gap:4px;margin-bottom:6px}
+.plan-price .p{font-size:44px;font-weight:700;letter-spacing:-0.04em;color:var(--ink);line-height:1}
+.plan-price .p .sym{font-size:24px;font-weight:600;vertical-align:top;margin-top:6px;display:inline-block}
+.plan-price .per{font-size:14px;color:var(--ink-mute);padding-bottom:6px}
+.plan-saving{font-size:12px;font-family:var(--mono);color:var(--green);background:color-mix(in oklab,var(--green) 12%,transparent);padding:3px 8px;border-radius:5px;display:inline-block;margin-bottom:18px}
+.plan-body{padding:0 28px 28px;border-top:1px solid var(--line-soft);padding-top:20px}
+.plan-features{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-direction:column;gap:10px}
+.plan-features li{font-size:14px;color:var(--ink);display:flex;align-items:flex-start;gap:10px;line-height:1.45}
+.plan-features li .ck{width:18px;height:18px;border-radius:50%;background:color-mix(in oklab,var(--green) 15%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.plan-features li .ck svg{width:10px;height:10px}
+.plan-features li .key{font-weight:600;display:inline}
+.plan-cta{display:block;text-align:center;padding:13px 20px;border-radius:999px;font-weight:500;font-size:14.5px;transition:all .18s;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.plan-cta:hover,.plan-card.popular .plan-cta{background:var(--ink);color:var(--nav-cta-ink)}
+.plan-cta.primary{background:var(--ink);color:var(--nav-cta-ink)}
+.plan-cta.primary:hover{background:var(--brand);border-color:var(--brand)}
+.plan-specs{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.plan-spec-row{display:flex;justify-content:space-between;font-size:12.5px}
+.plan-spec-row .k{color:var(--ink-mute);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.05em}
+.plan-spec-row .v{color:var(--ink);font-weight:500}
+@media(max-width:900px){.plans-grid{grid-template-columns:1fr}.plan-card.popular::before{display:none}}
+
+/* ============================
+   MIGRATION FORM
+   ============================ */
+.mig-section{padding:72px 0;background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mig-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+@media(max-width:900px){.mig-wrap{grid-template-columns:1fr}}
+.mig-info h2{font-size:clamp(28px,3.4vw,38px);letter-spacing:-0.03em;font-weight:600;line-height:1.06;margin-bottom:16px;color:var(--ink)}
+.mig-info p{font-size:15px;color:var(--ink-dim);line-height:1.6;margin-bottom:24px}
+.mig-steps{display:flex;flex-direction:column;gap:16px}
+.mig-step{display:flex;gap:14px;align-items:flex-start}
+.mig-step-n{width:32px;height:32px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;font-family:var(--mono)}
+.mig-step-body h4{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.mig-step-body p{font-size:13px;color:var(--ink-dim);line-height:1.5;margin:0}
+/* form */
+.mig-form-wrap{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px}
+.mig-form-title{font-size:18px;font-weight:600;letter-spacing:-0.015em;color:var(--ink);margin-bottom:6px}
+.mig-form-sub{font-size:13.5px;color:var(--ink-dim);margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.form-group label{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-0.005em}
+.form-group label .req{color:var(--brand);margin-left:2px}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg-card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;font-size:14.5px;color:var(--ink);font-family:inherit;transition:border-color .16s;outline:none;width:100%;box-sizing:border-box}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--brand)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--ink-mute)}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2394989F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='4 6 8 10 12 6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;background-size:14px;padding-right:36px}
+.form-group textarea{resize:vertical;min-height:88px}
+.plan-selector{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:0}
+.ps-opt{position:relative}
+.ps-opt input[type="radio"]{position:absolute;opacity:0;width:0;height:0}
+.ps-opt label{display:block;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);cursor:pointer;transition:all .16s;text-align:center}
+.ps-opt label .ps-name{font-size:13px;font-weight:600;color:var(--ink);display:block}
+.ps-opt label .ps-price{font-size:11.5px;color:var(--ink-mute);font-family:var(--mono)}
+.ps-opt input[type="radio"]:checked + label{border-color:var(--brand);background:var(--brand-tint)}
+.ps-opt input[type="radio"]:checked + label .ps-name{color:var(--brand)}
+.ps-opt input[type="radio"]:checked + label .ps-price{color:var(--brand)}
+.form-submit{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;flex-wrap:wrap}
+.form-submit-note{font-size:12.5px;color:var(--ink-mute)}
+.btn-submit{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;background:var(--ink);color:var(--nav-cta-ink);font-weight:500;font-size:14.5px;border:0;cursor:pointer;font-family:inherit;transition:all .18s;white-space:nowrap}
+.btn-submit:hover{background:var(--brand)}
+/* success state */
+.form-success{display:none;text-align:center;padding:32px;color:var(--ink)}
+.form-success .tick{width:52px;height:52px;border-radius:50%;background:color-mix(in oklab,var(--green) 15%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:22px}
+.form-success h3{font-size:20px;font-weight:600;margin-bottom:8px}
+.form-success p{font-size:14.5px;color:var(--ink-dim)}
+
+/* ============================
+   SERVER PLANS
+   ============================ */
+.server-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.server-card-plan{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;transition:all .22s;position:relative}
+.server-card-plan:hover{border-color:#D3CEC0;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.server-card-plan.featured{border-color:var(--brand)}
+.scp-badge{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:5px;font-weight:600;margin-bottom:14px;display:inline-block}
+.scp-badge.blue{background:var(--brand-tint);color:var(--brand)}
+.scp-badge.amber{background:var(--amber-tint);color:#C48318}
+.scp-badge.green{background:#DDF2E8;color:#1E8D5E}
+.scp-name{font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:4px;color:var(--ink)}
+.scp-cpu{font-family:var(--mono);font-size:11.5px;color:var(--ink-mute);margin-bottom:14px;letter-spacing:0.01em}
+.scp-specs{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;padding:14px;background:var(--bg-soft);border-radius:10px}
+.scp-spec{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.scp-spec-k{color:var(--ink-mute);font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:0.06em}
+.scp-spec-v{color:var(--ink);font-weight:500}
+.scp-price{display:flex;align-items:flex-end;gap:4px;margin-bottom:6px}
+.scp-price .p{font-size:30px;font-weight:700;letter-spacing:-0.03em;color:var(--ink);line-height:1}
+.scp-price .sym{font-size:16px;font-weight:600;vertical-align:top;margin-top:4px;display:inline-block}
+.scp-price .per{font-size:13px;color:var(--ink-mute);padding-bottom:4px}
+.scp-note{font-size:12px;color:var(--ink-mute);margin-bottom:16px}
+.scp-link{display:block;text-align:center;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:500;font-size:13.5px;transition:all .18s}
+.scp-link:hover{border-color:var(--ink);background:var(--bg-soft)}
+.scp-link.primary{background:var(--ink);color:var(--nav-cta-ink);border-color:transparent}
+.scp-link.primary:hover{background:var(--brand)}
+@media(max-width:900px){.server-grid{grid-template-columns:1fr}}
+
+/* ============================
+   COMPARE TABLE
+   ============================ */
+.compare-table{width:100%;border-collapse:collapse;background:var(--bg-card);border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line)}
+.compare-table th,.compare-table td{padding:14px 20px;border-bottom:1px solid var(--line-soft);text-align:left;font-size:13.5px}
+.compare-table th{font-weight:600;color:var(--ink);background:var(--bg-soft);font-size:12px;text-transform:uppercase;letter-spacing:0.06em;font-family:var(--mono)}
+.compare-table td{color:var(--ink)}
+.compare-table td:not(:first-child){color:var(--ink-dim)}
+.compare-table tr:last-child td{border-bottom:0}
+.compare-table tr:hover td{background:var(--bg-soft)}
+.ct-check{color:var(--green);font-weight:700}
+.ct-dash{color:var(--ink-mute)}
+
+/* ============================
+   FAQ NATIVE
+   ============================ */
+#faqList{max-width:860px;margin:0 auto}
+#faqList .faq-item.open .faq-body{max-height:500px}
+.faq-body-inner a{color:var(--brand);border-bottom:1px solid color-mix(in oklab,var(--brand) 30%,transparent)}
+
+/* ---- cta ---- */
+.cta{background:linear-gradient(135deg,var(--brand) 0%,#1A3BC7 100%);color:#fff;border-radius:32px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.08);top:-200px;left:-100px}
+.cta-c{position:relative;z-index:1}
+.cta h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;line-height:1.2;margin:0 auto 20px;max-width:22ch}
+.cta p{opacity:.9;margin-bottom:28px;font-size:17px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.55}
+.cta-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-btn{background:#fff;color:var(--brand);padding:14px 26px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta-ghost{color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;border:1px solid rgba(255,255,255,0.3);white-space:nowrap}
+
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('sky-theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+</head>
+<body>
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn active">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item active" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    <div style="display:flex;align-items:center">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+    </div>
+  </div>
+  </header>
+</div><div class="shell">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <a href="services.html">Services</a><span class="sep">/</span>
+    <a href="hosting.html">Hosting</a><span class="sep">/</span>
+    <span>Cloud VPS</span>
+  </div>
+
+  <div style="margin-top:24px;margin-bottom:24px;display:flex;gap:10px;flex-wrap:wrap;padding-bottom:24px;border-bottom:1px solid var(--line)">
+    <a href="hosting-managed.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--line);color:var(--ink-dim);text-decoration:none">Managed Hosting</a>
+    <a href="hosting-vps.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--ink);color:var(--nav-cta-ink);background:var(--ink);text-decoration:none">Cloud VPS</a>
+    <a href="hosting-dedicated.html" style="display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;border:1px solid var(--line);color:var(--ink-dim);text-decoration:none">Dedicated Servers</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="ph">
+    <div>
+      <div class="ph-eyebrow"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg> Cloud VPS · Root SSH · Full stack management</div>
+      <h1>Cloud VPS.<br>Your server, fully managed.</h1>
+      <p class="ph-sub">Virtual private servers provisioned, hardened, and managed by Sky. You get root SSH access, a full LEMP stack, automated backups, and Cloudflare — we handle everything from spin-up to ongoing maintenance.</p>
+      <ul class="ph-bul">
+        <li>AMD EPYC processors with NVMe SSD on every tier</li>
+        <li>Full root SSH access — your server, your control</li>
+        <li>Sky installs Nginx, PHP-FPM, MariaDB, Redis, and Cloudflare</li>
+        <li>Scale up in minutes — no migration, no downtime</li>
+      </ul>
+      <div class="ph-ctas">
+        <a href="#vps-plans" class="btn-primary">View VPS plans <span>→</span></a>
+        <a href="start-a-project.html" class="btn-ghost">Discuss your workload</a>
+      </div>
+    </div>
+    <div>
+      <div class="server-card">
+        <div class="sc-top">
+          <div>
+            <div class="sc-title-k">VPS status</div>
+            <div class="sc-title">Sky VPS · Growth Node</div>
+          </div>
+          <span class="sc-badge"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/></svg> Running</span>
+        </div>
+        <div class="sc-stats">
+          <div class="sc-stat">
+            <div class="sc-stat-k">Uptime</div>
+            <div class="sc-stat-v">99.97<small>%</small></div>
+          </div>
+          <div class="sc-stat">
+            <div class="sc-stat-k">RAM</div>
+            <div class="sc-stat-v">7.1<small>GB</small></div>
+          </div>
+          <div class="sc-stat">
+            <div class="sc-stat-k">Storage</div>
+            <div class="sc-stat-v">75<small>GB</small></div>
+          </div>
+        </div>
+        <div>
+          <div class="sc-meter-lbl"><span>CPU load</span><strong>12%</strong></div>
+          <div class="sc-bar"><div class="fill g" style="width:12%"></div></div>
+          <div class="sc-meter-lbl"><span>RAM usage</span><strong>44%</strong></div>
+          <div class="sc-bar"><div class="fill b" style="width:44%"></div></div>
+          <div class="sc-meter-lbl"><span>Disk used</span><strong>31%</strong></div>
+          <div class="sc-bar"><div class="fill a" style="width:31%"></div></div>
+        </div>
+        <div class="sc-foot">
+          <span class="sc-foot-k">Last backup</span>
+          <span class="sc-foot-v">Today · 03:12 UTC <svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="shell">
+    <div class="stats-grid">
+      <div><div class="stat-n">AMD</div><div class="stat-l">EPYC processors across all VPS tiers</div></div>
+      <div><div class="stat-n">NVMe</div><div class="stat-l">SSD on every instance — no spinning rust</div></div>
+      <div><div class="stat-n">20TB</div><div class="stat-l">monthly traffic included on all plans</div></div>
+      <div><div class="stat-n">1Gbps</div><div class="stat-l">network uplink, daily encrypted backups</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VPS PLANS -->
+<section class="section" id="vps-plans">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Cloud VPS plans</span>
+      <h2>Three tiers. Scale without migration.</h2>
+      <p class="section-sub">Start small and resize in minutes as your traffic grows. All plans include Sky setup, stack installation, daily backups, and ongoing management.</p>
+    </div>
+
+    <div class="server-grid">
+      <div class="server-card-plan">
+        <div class="scp-badge green">Starter VPS</div>
+        <div class="scp-name">Starter</div>
+        <div class="scp-cpu">4 vCPU shared · AMD EPYC · ideal for new projects</div>
+        <div class="scp-specs">
+          <div class="scp-spec"><span class="scp-spec-k">vCPU</span><span class="scp-spec-v">4 shared (AMD EPYC)</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">RAM</span><span class="scp-spec-v">8 GB</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Storage</span><span class="scp-spec-v">80 GB NVMe SSD</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Traffic</span><span class="scp-spec-v">20 TB/mo included</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Network</span><span class="scp-spec-v">Up to 1 Gbit/s</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Backups</span><span class="scp-spec-v">Daily · 7-day retention</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">SSH access</span><span class="scp-spec-v">Root · included</span></div>
+        </div>
+        <div class="scp-price"><div class="p"><span class="sym">£</span>39</div><div class="per">/ month + VAT</div></div>
+        <div class="scp-note">Sky setup + full stack + ongoing management included</div>
+        <a href="start-a-project.html" class="scp-link">Enquire <span>→</span></a>
+      </div>
+
+      <div class="server-card-plan featured">
+        <div class="scp-badge green">Growth VPS · Most popular</div>
+        <div class="scp-name">Growth</div>
+        <div class="scp-cpu">8 vCPU shared AMD · WooCommerce, multisite, staging</div>
+        <div class="scp-specs">
+          <div class="scp-spec"><span class="scp-spec-k">vCPU</span><span class="scp-spec-v">8 shared (AMD EPYC)</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">RAM</span><span class="scp-spec-v">16 GB</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Storage</span><span class="scp-spec-v">240 GB NVMe SSD</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Traffic</span><span class="scp-spec-v">20 TB/mo included</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Network</span><span class="scp-spec-v">Up to 1 Gbit/s</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Backups</span><span class="scp-spec-v">Daily · 14-day retention</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">SSH access</span><span class="scp-spec-v">Root · included</span></div>
+        </div>
+        <div class="scp-price"><div class="p"><span class="sym">£</span>89</div><div class="per">/ month + VAT</div></div>
+        <div class="scp-note">Sky setup + full stack + ongoing management included</div>
+        <a href="start-a-project.html" class="scp-link primary">Enquire <span>→</span></a>
+      </div>
+
+      <div class="server-card-plan">
+        <div class="scp-badge amber">Power VPS</div>
+        <div class="scp-name">Power</div>
+        <div class="scp-cpu">8 vCPU dedicated AMD · guaranteed resources, no contention</div>
+        <div class="scp-specs">
+          <div class="scp-spec"><span class="scp-spec-k">vCPU</span><span class="scp-spec-v">8 dedicated (AMD EPYC)</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">RAM</span><span class="scp-spec-v">32 GB</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Storage</span><span class="scp-spec-v">360 GB NVMe SSD</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Traffic</span><span class="scp-spec-v">20 TB/mo included</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Network</span><span class="scp-spec-v">Up to 1 Gbit/s</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">Backups</span><span class="scp-spec-v">Daily · 30-day retention</span></div>
+          <div class="scp-spec"><span class="scp-spec-k">SSH access</span><span class="scp-spec-v">Root · included</span></div>
+        </div>
+        <div class="scp-price"><div class="p"><span class="sym">£</span>199</div><div class="per">/ month + VAT</div></div>
+        <div class="scp-note">Sky setup + full stack + ongoing management included</div>
+        <a href="start-a-project.html" class="scp-link">Enquire <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>What's included</span>
+      <h2>Full stack. Zero setup headache.</h2>
+      <p class="section-sub">Every VPS comes fully configured by Sky. You don't need to touch the command line unless you want to. Here's what we set up on day one.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat">
+        <div class="feat-ic blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h3>Full LEMP stack</h3>
+        <p>Nginx web server, PHP-FPM (8.2 or 8.3), MariaDB, and Redis object cache. Configured for performance from the start — not default settings.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Security hardening</h3>
+        <p>SSH key-only authentication, firewall (UFW) with minimal open ports, fail2ban, automatic security updates, and SSL certificates via Let's Encrypt.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <h3>Automated backups</h3>
+        <p>Daily encrypted backups to S3-compatible object storage. Retention depends on plan (7–30 days). Point-in-time restore on request. Backup health monitored daily.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>Cloudflare integration</h3>
+        <p>Cloudflare proxying configured for DDoS protection, edge caching, and faster global delivery. DNS managed through Cloudflare — we handle the records.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic rose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Uptime monitoring</h3>
+        <p>24/7 uptime checks with instant alerts. Monthly uptime report included. Response time tracking to catch performance degradation before your users notice.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-ic slate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Root SSH access</h3>
+        <p>Full root access via SSH key. You can deploy your own code, install any software, and configure the server however you need. We manage the foundation — you control the application layer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>When to choose VPS</span>
+      <h2>VPS is the right choice when you need more control.</h2>
+      <p class="section-sub">Managed hosting handles the basics. A VPS is the step up when you need dedicated resources, custom software, or full root access.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Good fit for VPS</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px">
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>High-traffic WooCommerce or booking sites</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>WordPress multisite networks</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Custom PHP, Laravel, or Node.js apps</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Multiple sites that outgrew shared hosting</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Staging + production environments on one server</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>App backends that need Redis, queues, or cron jobs</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--green);font-weight:700;flex-shrink:0"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Predictable monthly cost at medium scale</li>
+        </ul>
+      </div>
+      <div style="background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px">
+        <div style="font-size:13px;font-weight:600;color:var(--ink);margin-bottom:14px;display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0"></span>Consider dedicated instead</div>
+        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px">
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">→</span>Very high traffic spikes (50k+ concurrent users)</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">→</span>Compliance requiring isolated hardware</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">→</span>CPU-intensive workloads (video processing, ML)</li>
+          <li style="font-size:13.5px;color:var(--ink-dim);display:flex;align-items:flex-start;gap:8px"><span style="color:var(--amber);font-weight:700;flex-shrink:0">→</span>Maximum guaranteed I/O performance</li>
+        </ul>
+        <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line-soft)">
+          <a href="hosting-dedicated.html" style="font-size:13px;font-weight:500;color:var(--brand)">Explore dedicated servers →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETUP PROCESS -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>How it works</span>
+      <h2>From enquiry to live server in 48 hours.</h2>
+    </div>
+    <div class="process-flow">
+      <div class="pf-step"><div class="pf-n">01</div><div class="pf-label">Enquire</div><div class="pf-desc">Tell us your workload — what you're running, expected traffic, and any software requirements. We'll confirm the right tier.</div></div>
+      <div class="pf-step"><div class="pf-n">02</div><div class="pf-label">Provisioning</div><div class="pf-desc">We spin up your VPS, configure the OS, and harden SSH. Takes under 2 hours.</div></div>
+      <div class="pf-step"><div class="pf-n">03</div><div class="pf-label">Stack install</div><div class="pf-desc">Nginx, PHP-FPM, MariaDB, Redis, and Cloudflare configured to your spec. Backups wired to S3.</div></div>
+      <div class="pf-step"><div class="pf-n">04</div><div class="pf-label">Handover</div><div class="pf-desc">SSH credentials, monitoring dashboard access, and runbook delivered. We deploy your site or you deploy yours.</div></div>
+      <div class="pf-step"><div class="pf-n">05</div><div class="pf-label">Ongoing</div><div class="pf-desc">Monthly management retainer: OS updates, backup monitoring, performance checks, and support included.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>FAQ</span>
+      <h2>VPS questions answered.</h2>
+    </div>
+    <div id="faqList" class="faq-wrap">
+      <div class="faq-item open"><div class="faq-head"><div class="faq-q">What's the difference between shared and dedicated vCPU?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Shared vCPUs are burst-capable — your instance can use spare CPU from the host when it's available. Under sustained load, you might share resources with neighbouring instances. Dedicated vCPUs (Power tier) are reserved exclusively for your instance — no contention, consistent performance. WooCommerce checkout flows, high-frequency API calls, and campaign traffic spikes are best served by dedicated vCPUs.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Can I upgrade without migrating my data?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Yes. VPS resizes are done at the infrastructure level — your data stays on the same storage, the instance is simply allocated more CPU and RAM. Downtime is typically under 5 minutes for a resize. We schedule these during low-traffic windows.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Do I get root SSH access?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Yes. Every VPS comes with full root SSH access via key authentication. You can install any software, modify configuration, and deploy however your team works. We manage the base OS and stack — the application layer is entirely yours.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">What stack does Sky install?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">Default stack is Nginx + PHP-FPM (your choice of 8.2 or 8.3) + MariaDB + Redis. If your application needs a different stack — Apache, PostgreSQL, Node.js, Python — tell us in the enquiry and we'll configure accordingly. Custom stacks are quoted per requirement.</div></div></div>
+      <div class="faq-item"><div class="faq-head"><div class="faq-q">Is there a setup fee?</div><div class="faq-tog"></div></div><div class="faq-body"><div class="faq-body-inner">A one-time setup fee covers provisioning, OS hardening, stack installation, backup configuration, and Cloudflare integration. The monthly fee covers ongoing management and support. Setup fee is quoted at enquiry stage — typically £149–299 depending on stack complexity.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="shell">
+    <div class="cta">
+      <div class="cta-c">
+        <h2>Tell us what you're running.</h2>
+        <p>Describe your workload and we'll confirm the right VPS tier, provision it within 48 hours, and hand you the keys fully configured.</p>
+        <div class="cta-ctas">
+          <a href="start-a-project.html" class="cta-btn">Enquire about VPS <span>→</span></a>
+          <a href="hosting.html" class="cta-ghost">All hosting options</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, Flutter apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="mobile-apps.html">Mobile apps</a></li>
+          <li><a href="services.html#seo">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script defer src="assets/js/site.js"></script>
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+</script>
+</body>
+</html>

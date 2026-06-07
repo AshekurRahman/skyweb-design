@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sky Gift Claim · HMRC Gift Aid Automation · Sky Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+
+/* ---- breadcrumb ---- */
+.crumbs{padding:40px 0 0;font-size:13px;color:var(--ink-dim)}
+.crumbs .sep{margin:0 8px;color:var(--ink-mute)}
+
+/* ---- page hero ---- */
+.ph{padding:40px 0 ;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:500;margin-bottom:20px;align-self:flex-start;width:fit-content}
+.ph h1{font-weight:800;font-size:clamp(32px,4vw,55px);letter-spacing:-0.01em;line-height:1.2;margin-bottom:20px}
+.ph-sub{font-size:18px;color:var(--ink-dim);line-height:1.55;max-width:52ch;margin-bottom:28px}
+.ph-ctas{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.ph{grid-template-columns:1fr;padding:32px 0 48px}}
+
+/* ---- admin mockup ---- */
+.admin-mock{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.am-titlebar{background:var(--code-bg);padding:12px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.am-dots{display:flex;gap:6px}
+.am-dots span{width:10px;height:10px;border-radius:50%}
+.am-dots span:nth-child(1){background:#FF7A7A}
+.am-dots span:nth-child(2){background:#FFB84D}
+.am-dots span:nth-child(3){background:#2FB27B}
+.am-title{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.45);margin-left:8px}
+.am-body{padding:20px}
+.am-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;gap:12px}
+.am-batch-id{font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:0.06em;text-transform:uppercase}
+.am-batch-name{font-size:15px;font-weight:600;letter-spacing:-0.015em;color:var(--ink);margin-top:2px}
+.am-pill{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.am-pill.ready{background:color-mix(in oklab,var(--green) 14%,transparent);color:var(--green)}
+.am-pill.accepted{background:color-mix(in oklab,var(--brand) 14%,transparent);color:var(--brand)}
+.am-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.am-stat{background:var(--bg-soft);border-radius:10px;padding:12px 14px}
+.am-stat-k{font-family:var(--mono);font-size:10px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px}
+.am-stat-v{font-size:18px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1}
+.am-stat-v small{font-size:12px;font-weight:500;color:var(--ink-dim)}
+.am-bars{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.am-bar-row .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-dim);margin-bottom:4px}
+.am-bar-row .lbl strong{color:var(--ink);font-weight:600}
+.am-bar{height:6px;background:var(--bg-soft);border-radius:3px;overflow:hidden}
+.am-bar .fill{height:100%;border-radius:3px}
+.am-bar .fill.green{background:var(--green)}
+.am-bar .fill.amber{background:var(--amber)}
+.am-bar .fill.rose{background:#F87171}
+.am-divider{height:1px;background:var(--line-soft);margin:14px 0}
+.am-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.am-foot-stat{font-size:12.5px;color:var(--ink-dim)}
+.am-foot-stat strong{color:var(--ink);font-weight:600}
+.am-btns{display:flex;gap:8px;flex-wrap:wrap}
+.am-btn{font-size:12px;font-weight:500;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-card);color:var(--ink);cursor:pointer;font-family:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.am-btn.primary{background:var(--ink);color:var(--nav-cta-ink);border-color:transparent}
+
+/* ---- sections ---- */
+.section{padding:80px 0}
+.section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:44px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--line);color:var(--ink-dim);font-size:12px;font-weight:500}
+.section-eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.section h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;max-width:22ch;line-height:1.2}
+.section-sub{font-size:17px;color:var(--ink-dim);max-width:52ch;line-height:1.55}
+
+/* ---- stats band ---- */
+.stats-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;background:var(--bg-card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats-grid > div{padding:12px 24px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px}
+.stats-grid > div:last-child{border-right:0}
+.stat-n{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+.stat-n .u{color:var(--brand);font-weight:500;margin-left:1px}
+.stat-l{font-size:13px;color:var(--ink-dim);letter-spacing:-0.005em}
+@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-grid > div{border-right:0;border-bottom:1px solid var(--line-soft);padding:18px 20px}.stats-grid > div:nth-child(odd){border-right:1px solid var(--line-soft)}.stats-grid > div:nth-last-child(-n+2){border-bottom:0}}
+
+/* ---- problem / solution ---- */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;gap:32px}}
+.prob-list,.sol-list{display:flex;flex-direction:column;gap:18px}
+.prob-item,.sol-item{display:flex;gap:14px;align-items:flex-start}
+.prob-ic{width:36px;height:36px;border-radius:10px;background:#FFE0E0;color:#C64949;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;font-weight:600;font-family:var(--mono)}
+.sol-ic{width:36px;height:36px;border-radius:10px;background:#DDF2E8;color:#1E8D5E;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;font-weight:600;font-family:var(--mono)}
+.prob-item h4,.sol-item h4{font-size:15px;font-weight:600;margin-bottom:4px;letter-spacing:-0.01em}
+.prob-item p,.sol-item p{font-size:13.5px;color:var(--ink-dim);line-height:1.55}
+
+/* ---- claim flow ---- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.flow::before{content:"";position:absolute;top:27px;left:calc(10% + 14px);right:calc(10% + 14px);height:2px;background:var(--line-soft);z-index:0}
+.flow-step{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 8px;position:relative;z-index:1}
+.flow-n{width:54px;height:54px;border-radius:50%;background:var(--bg-card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:13px;color:var(--brand);transition:all .2s}
+.flow-step:hover .flow-n{border-color:var(--brand);background:var(--brand-tint)}
+.flow-label{font-size:13.5px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.flow-desc{font-size:12.5px;color:var(--ink-dim);line-height:1.5}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:24px}.flow::before{display:none}}
+
+/* ---- flagship deep dive ---- */
+.flagship{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-card) 100%);border:1px solid var(--line);border-radius:32px;padding:48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.flagship::before{content:"";position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle, var(--brand-tint) 0%, transparent 65%);pointer-events:none}
+.flagship-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:18px;font-family:var(--mono)}
+.flagship h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-0.03em;line-height:1.04;font-weight:700;margin-bottom:14px}
+.flagship p.lead{font-size:16.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:22px;max-width:52ch}
+.flagship-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-bottom:26px}
+.flagship-feat{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+.flagship-feat .ic{width:28px;height:28px;border-radius:8px;background:var(--brand-tint);color:var(--brand);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-size:11px;font-weight:600}
+.flagship-feat strong{font-weight:600}
+.flagship-feat small{display:block;font-size:12.5px;color:var(--ink-dim);font-weight:400;margin-top:1px}
+.flagship-metrics{display:flex;gap:28px;padding:18px 0 0;border-top:1px dashed var(--line);margin-top:4px;flex-wrap:wrap}
+.flagship-metrics > div{display:flex;flex-direction:column;gap:2px}
+.fm-n{font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.fm-l{font-size:12px;color:var(--ink-mute);font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em}
+.flagship-ctas{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.flagship-visual{position:relative;z-index:1}
+@media(max-width:900px){.flagship{grid-template-columns:1fr;padding:36px 24px;gap:32px}.flagship-feats{grid-template-columns:1fr}}
+
+/* ---- code card ---- */
+.code-card{background:var(--code-bg);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.code-top{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dots{display:flex;gap:6px}
+.code-dots span{width:10px;height:10px;border-radius:50%;background:#FF7A7A}
+.code-dots span:nth-child(2){background:#FFB84D}
+.code-dots span:nth-child(3){background:#2FB27B}
+.code-title{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);margin-left:8px}
+.code-body{padding:20px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.7;color:#D4D8DD;overflow-x:auto}
+.code-body .c{color:#6B7280}
+.code-body .k{color:#C084FC}
+.code-body .s{color:#86EFAC}
+.code-body .f{color:#93C5FD}
+.code-body .n{color:#FDA4AF}
+.code-body .v{color:#FDBA74}
+
+/* ---- caps grid ---- */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cap{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.cap-ic{width:40px;height:40px;border-radius:10px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;color:var(--brand);margin-bottom:16px;font-size:17px}
+.cap h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.cap p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+@media(max-width:900px){.caps{grid-template-columns:1fr}}
+
+/* ---- integrations ---- */
+.integ-wall{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.integ{aspect-ratio:1.5/1;background:var(--bg-card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px 14px;transition:all .18s;color:var(--ink-dim)}
+.integ:hover{border-color:var(--ink-dim);color:var(--ink);transform:translateY(-2px)}
+.integ .gly{width:min(112px,86%);height:42px;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:center;font-family:var(--heading);font-weight:800;font-size:18px;color:var(--ink);letter-spacing:-0.04em;overflow:visible;line-height:1;text-align:center}
+.integ .gly img{width:auto;height:auto;max-width:108px;max-height:34px;display:block;object-fit:contain}
+.integ .gly svg{width:30px;height:30px;display:block}
+.integ .gly.wordmark{width:min(124px,90%);font-size:18px;letter-spacing:-0.05em;white-space:nowrap}
+.integ .gly.wordmark.small{font-size:16px}
+.integ .gly .google-wordmark{font-family:var(--sans);font-weight:700;letter-spacing:-0.04em;font-size:18px;color:#4285F4}.integ .gly .google-wordmark .r{color:#EA4335}.integ .gly .google-wordmark .y{color:#FBBC05}.integ .gly .google-wordmark .g{color:#34A853}
+.integ .nm{font-size:12.5px;font-weight:600;color:inherit;letter-spacing:-0.005em}
+@media(max-width:900px){.integ-wall{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.integ-wall{grid-template-columns:repeat(2,1fr)}.integ .gly{height:36px}.integ .gly img{max-width:92px;max-height:30px}}
+
+
+/* ---- spec table ---- */
+.spec{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:0;overflow:hidden}
+.spec-row{display:grid;grid-template-columns:220px 1fr;padding:20px 28px;border-bottom:1px solid var(--line-soft);gap:24px;align-items:start}
+.spec-row:last-child{border-bottom:0}
+.spec-k{font-family:var(--mono);font-size:12px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em;padding-top:2px}
+.spec-v{font-size:15px;color:var(--ink);line-height:1.55}
+.spec-v code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px}
+@media(max-width:720px){.spec-row{grid-template-columns:1fr;gap:4px}}
+
+/* ---- compat grid ---- */
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.compat{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.compat-head{padding:22px 26px;border-bottom:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.compat-head h3{font-size:18px;font-weight:600;letter-spacing:-0.015em}
+.compat-head .pill{font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:6px;background:var(--brand-tint);color:var(--brand);letter-spacing:0.04em;text-transform:uppercase}
+.compat-body{padding:4px 0}
+.compat-body .row{padding:14px 26px;display:grid;grid-template-columns:160px 1fr auto;gap:20px;align-items:center;border-bottom:1px solid var(--line-soft);font-size:14px}
+.compat-body .row:last-child{border-bottom:0}
+.compat-body .k{font-family:var(--mono);font-size:12px;color:var(--ink-mute);letter-spacing:0.06em;text-transform:uppercase}
+.compat-body .v{color:var(--ink)}
+.compat-body .v code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px}
+.compat-check{width:22px;height:22px;border-radius:50%;background:color-mix(in oklab,var(--green) 18%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center}
+.compat-check svg{width:12px;height:12px}
+@media(max-width:900px){.compat-grid{grid-template-columns:1fr}.compat-body .row{grid-template-columns:1fr auto}.compat-body .k{grid-column:1/-1;margin-bottom:-4px}}
+
+/* ---- faq native pattern override ---- */
+#faqList{max-width:860px;margin:0 auto}
+#faqList .faq-item.open .faq-body{max-height:800px}
+.faq-body-inner a{color:var(--brand);border-bottom:1px solid color-mix(in oklab,var(--brand) 30%,transparent)}
+.faq-body-inner a:hover{border-color:var(--brand)}
+.faq-body-inner p+p{margin-top:10px}
+.faq-body-inner code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px;border:1px solid var(--line-soft)}
+/* ---- hmrc trust bar ---- */
+.trust-bar{display:flex;gap:20px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.trust-item{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-dim);font-weight:500}
+.trust-item .ti{width:18px;height:18px;border-radius:50%;background:color-mix(in oklab,var(--green) 18%,transparent);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+
+/* ---- cta ---- */
+.cta{background:linear-gradient(135deg,var(--brand) 0%,#1A3BC7 100%);color:#fff;border-radius:32px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.08);top:-200px;left:-100px}
+.cta-c{position:relative;z-index:1}
+.cta h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;line-height:1.2;margin:0 auto 20px;max-width:22ch}
+.cta p{opacity:.9;margin-bottom:28px;font-size:17px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.55}
+.cta-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-btn{background:#fff;color:var(--brand);padding:14px 26px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta-ghost{color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;border:1px solid rgba(255,255,255,0.3);white-space:nowrap}
+
+/* ---- footer ---- */
+.foot{padding:48px 0 36px;border-top:1px solid var(--line);margin-top:64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-dim)}
+.foot .legal{display:flex;gap:20px;flex-wrap:wrap}
+
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('sky-theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+</head>
+<body>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn active">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    <div style="display:flex;align-items:center">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+    </div>
+  </div>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <a href="products.html">Products</a><span class="sep">/</span>
+    <span>Sky Gift Claim</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="ph">
+    <div>
+      <div class="ph-eyebrow"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg> Gift Aid · v 1.10.2</div>
+      <h1>HMRC Gift Aid, on autopilot.</h1>
+      <p class="ph-sub">Sky Gift Claim builds valid R68 claim batches from your SkyDonate donations, validates every donor against HMRC rules, and submits directly via GovTalk XML: with an immutable audit trail and zero manual re-keying.</p>
+      <div class="ph-ctas">
+        <a href="start-a-project.html" class="btn-primary">Get Sky Gift Claim <span>→</span></a>
+        <a href="#how-it-works" class="btn-ghost">See how it works</a>
+      </div>
+      <div class="trust-bar">
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> HMRC Registered Vendor</span>
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> GPL-licensed · full source</span>
+        <span class="trust-item"><span class="ti"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span> Used on the Winter Appeal</span>
+      </div>
+    </div>
+    <div>
+      <div class="admin-mock">
+        <div class="am-titlebar">
+          <div class="am-dots"><span></span><span></span><span></span></div>
+          <div class="am-title">wp-admin · Gift Aid → Batches</div>
+        </div>
+        <div class="am-body">
+          <div class="am-header">
+            <div>
+              <div class="am-batch-id">Batch #27 · 2025–26 tax year</div>
+              <div class="am-batch-name">April Claim Winter Appeal</div>
+            </div>
+            <span class="am-pill ready"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6"/></svg> Ready to send</span>
+          </div>
+          <div class="am-stats">
+            <div class="am-stat">
+              <div class="am-stat-k">Eligible</div>
+              <div class="am-stat-v">312</div>
+            </div>
+            <div class="am-stat">
+              <div class="am-stat-k">Gift Aid value</div>
+              <div class="am-stat-v">£4,218<small>.75</small></div>
+            </div>
+            <div class="am-stat">
+              <div class="am-stat-k">IRmark</div>
+              <div class="am-stat-v" style="font-size:13px;color:var(--green)"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Verified</div>
+            </div>
+          </div>
+          <div class="am-bars">
+            <div class="am-bar-row">
+              <div class="lbl"><span>Eligible donations</span><strong>312 (84%)</strong></div>
+              <div class="am-bar"><div class="fill green" style="width:84%"></div></div>
+            </div>
+            <div class="am-bar-row">
+              <div class="lbl"><span>Needs repair</span><strong>38 (10%)</strong></div>
+              <div class="am-bar"><div class="fill amber" style="width:10%"></div></div>
+            </div>
+            <div class="am-bar-row">
+              <div class="lbl"><span>Excluded (non-UK / £0)</span><strong>22 (6%)</strong></div>
+              <div class="am-bar"><div class="fill rose" style="width:6%"></div></div>
+            </div>
+          </div>
+          <div class="am-divider"></div>
+          <div class="am-foot">
+            <div class="am-foot-stat">Total claimed to date: <strong>£21,440.00</strong></div>
+            <div class="am-btns">
+              <button class="am-btn">Repair (38)</button>
+              <button class="am-btn primary">Submit to HMRC →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="shell">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-n">£600M<span class="u">+</span></div>
+        <div class="stat-l">UK Gift Aid left unclaimed annually</div>
+      </div>
+      <div>
+        <div class="stat-n">25<span class="u">%</span></div>
+        <div class="stat-l">Every eligible £1 becomes £1.25</div>
+      </div>
+      <div>
+        <div class="stat-n">500</div>
+        <div class="stat-l">Donations per auto-chunked batch</div>
+      </div>
+      <div>
+        <div class="stat-n">0</div>
+        <div class="stat-l">Manual steps to submit a claim</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PROBLEM / SOLUTION -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Why Sky Gift Claim</span>
+      <h2>Gift Aid is free money. Most charities leave it on the table.</h2>
+      <p class="section-sub">Manual processes, incomplete donor data, and HMRC submission complexity add up to millions in unclaimed Gift Aid every year. Sky Gift Claim removes every one of those blockers.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:20px">The problem</h3>
+        <div class="prob-list">
+          <div class="prob-item">
+            <div class="prob-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></div>
+            <div>
+              <h4>Spreadsheet roulette</h4>
+              <p>Manually exporting donations, matching donor addresses, and formatting CSVs for HMRC Charities Online takes hours every claim cycle: and errors are hard to catch before submission.</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-ic">!</div>
+            <div>
+              <h4>Address validation gaps</h4>
+              <p>HMRC rejects claims with bad house numbers, missing postcodes, or commas in the wrong field. Finding these issues after a rejection wastes weeks of back-and-forth.</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v6h-6"/></svg></div>
+            <div>
+              <h4>Tax-year boundary confusion</h4>
+              <p>Donations spanning the 6 April boundary must be split into separate batches. Getting this wrong triggers HMRC rejections and delays your payout.</p>
+            </div>
+          </div>
+          <div class="prob-item">
+            <div class="prob-ic">?</div>
+            <div>
+              <h4>No audit trail</h4>
+              <p>Knowing exactly which donations were in which submission: and what HMRC responded is critical for compliance and HMRC enquiries. Most charities don't have it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:20px;font-weight:600;letter-spacing:-0.02em;margin-bottom:20px">The Sky Gift Claim solution</h3>
+        <div class="sol-list">
+          <div class="sol-item">
+            <div class="sol-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div>
+              <h4>Fully automated batch building</h4>
+              <p>WP-Cron assembles batches monthly or weekly. Donations are auto-chunked at 500, split at the 6 April boundary, and ready to submit in a single click.</p>
+            </div>
+          </div>
+          <div class="sol-item">
+            <div class="sol-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div>
+              <h4>Built-in eligibility engine</h4>
+              <p>Every donor is validated against HMRC's Non-Form Validation Rules before submission. Problem rows surface in a "Needs Repair" queue with inline address autocorrect suggestions.</p>
+            </div>
+          </div>
+          <div class="sol-item">
+            <div class="sol-ic">↑</div>
+            <div>
+              <h4>GovTalk XML + IRmark</h4>
+              <p>Submissions go directly to HMRC's Transaction Engine as signed GovTalk XML with a correct SHA-1 IRmark. No third-party portal, no manual re-keying, no intermediaries.</p>
+            </div>
+          </div>
+          <div class="sol-item">
+            <div class="sol-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+            <div>
+              <h4>Immutable audit trail</h4>
+              <p>Every request and HMRC response is persisted to a write-once audit log. Exportable as CSV. An R68GAD .ods schedule is auto-generated per sub-claim for your HMRC files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how-it-works" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Claim flow</span>
+      <h2>Five steps from donation to HMRC payout.</h2>
+      <p class="section-sub">The whole process runs inside WordPress. No portals, no spreadsheets, no third-party middlemen.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-n">01</div>
+        <div class="flow-label">Donations collected</div>
+        <div class="flow-desc">SkyDonate records the Gift Aid opt-in alongside every qualifying donation. Sky Gift Claim reads this data without touching SkyDonate's schema.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">02</div>
+        <div class="flow-label">Eligibility check</div>
+        <div class="flow-desc">Each donor is validated against HMRC's Non-Form Validation Rules. Failed records surface in the Needs Repair queue with Google Address suggestions.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">03</div>
+        <div class="flow-label">Batch auto-builds</div>
+        <div class="flow-desc">WP-Cron assembles batches monthly or weekly: chunking at 500 donations and splitting automatically at the 6 April tax-year boundary.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">04</div>
+        <div class="flow-label">GovTalk submission</div>
+        <div class="flow-desc">One click sends the signed GovTalk XML to HMRC's Transaction Engine. The plugin polls automatically until HMRC acknowledges or returns an error.</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-n">05</div>
+        <div class="flow-label">Audit &amp; payout</div>
+        <div class="flow-desc">Every request and response is logged immutably. HMRC pays directly into your bank. The R68GAD .ods schedule is auto-generated for your records.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- DEEP DIVE -->
+<section class="section" id="features">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>What's inside</span>
+      <h2>Built for production. Tested against HMRC.</h2>
+      <p class="section-sub">Sky Gift Claim is production-grade built to the same engineering standards as SkyDonate, with 100+ unit tests and full HMRC sandbox certification before going live.</p>
+    </div>
+
+    <div class="flagship">
+      <div>
+        <div class="flagship-tag"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 12 12 21 3 12 12 3Z"/></svg> Sky Gift Claim · v 1.10.2</div>
+        <h3>Everything HMRC needs. Nothing you don't.</h3>
+        <p class="lead">A read-only consumer of SkyDonate's data that builds, validates, and submits Gift Aid claims directly to HMRC: with encrypted credentials, an immutable audit log, and WP-CLI support for automation pipelines.</p>
+
+        <div class="flagship-feats">
+          <div class="flagship-feat">
+            <div class="ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div><strong>Eligibility engine</strong><small>HMRC Non-Form Validation Rules, address repair queue</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">XML</div>
+            <div><strong>GovTalk XML + IRmark</strong><small>SHA-1 signed, polled to acceptance automatically</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v6h-6"/></svg></div>
+            <div><strong>Auto batch-building</strong><small>WP-Cron monthly/weekly, 500/batch, 6 April split</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+            <div><strong>Immutable audit log</strong><small>Every request + response, CSV + R68GAD .ods export</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <div><strong>Encrypted credentials</strong><small>libsodium secretbox, key in wp-config.php</small></div>
+          </div>
+          <div class="flagship-feat">
+            <div class="ic">CLI</div>
+            <div><strong>WP-CLI commands</strong><small><code>build</code> · <code>submit</code> · <code>poll</code></small></div>
+          </div>
+        </div>
+
+        <div class="flagship-metrics">
+          <div><div class="fm-n">5</div><div class="fm-l">Admin screens</div></div>
+          <div><div class="fm-n">100<span style="color:var(--brand)">+</span></div><div class="fm-l">Unit tests</div></div>
+          <div><div class="fm-n">3</div><div class="fm-l">HMRC environments</div></div>
+          <div><div class="fm-n">0</div><div class="fm-l">Writes to SkyDonate</div></div>
+        </div>
+
+        <div class="flagship-ctas">
+          <a href="start-a-project.html" class="btn-primary">Get Sky Gift Claim <span>→</span></a>
+          <a href="products.html" class="btn-ghost">View all products</a>
+        </div>
+      </div>
+
+      <div class="flagship-visual">
+        <div class="code-card">
+          <div class="code-top">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <div class="code-title">WP-CLI · sky-gift-aid</div>
+          </div>
+          <div class="code-body">
+<span class="c"># Build a new batch from eligible donations</span>
+$ <span class="f">wp</span> sky-gift-aid <span class="k">build</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 312 eligible  38 needs-repair  22 excluded</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Batch #27 created tax year 2025–26</span>
+
+<span class="c"># Submit to HMRC Transaction Engine</span>
+$ <span class="f">wp</span> sky-gift-aid <span class="k">submit</span> <span class="v">--batch=27</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> GovTalk XML built, IRmark verified</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Submitted correlation: <span class="n">TX-2026-04-27A</span></span>
+
+<span class="c"># Poll until HMRC responds</span>
+$ <span class="f">wp</span> sky-gift-aid <span class="k">poll</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Status: ACCEPTED</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Gift Aid claim: £4,218.75 approved</span>
+<span class="s"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Audit bundle written R68GAD.ods ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ADMIN SCREENS -->
+<section class="section" style="padding-top:0">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Admin screens</span>
+      <h2>Five purpose-built admin pages.</h2>
+      <p class="section-sub">Everything your Gift Aid manager needs gated behind the <code style="font-family:var(--mono);font-size:14px;background:var(--bg-card);padding:2px 8px;border-radius:5px;border:1px solid var(--line)">manage_gift_aid</code> capability so only the right people see it.</p>
+    </div>
+    <div class="caps">
+      <div class="cap">
+        <div class="cap-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Dashboard</h3>
+        <p>Live overview of eligible donations, claimable Gift Aid value, recent submissions, and any donations stuck in the Needs Repair queue: refreshed on every page load.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">≡</div>
+        <h3>Batches</h3>
+        <p>Filterable, paginated batch index with CRM-style batch detail pages. Tabs for Donations, Sub-claims, Needs Repair, Submissions, Payment notes, and an inline address-repair tool with Google Address Validation.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">↑</div>
+        <h3>Submissions</h3>
+        <p>Full submission history with status, GovTalk correlation ID, and HMRC response. One-click re-poll for stuck items. A daily watchdog cron flags any submissions that haven't resolved within 48 hours.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+        <h3>Audit Log</h3>
+        <p>Write-once, immutable log of every GovTalk request and HMRC response. Exportable as CSV. Each accepted submission auto-generates a pre-filled R68GAD .ods schedule for your files and HMRC enquiries.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1A2 2 0 0 1 4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 0 1 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 .9-1.6V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 0 1 19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6.9h.1a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/></svg></div>
+        <h3>Settings</h3>
+        <p>HMRC Gateway Sender ID, password, CHARID, Vendor ID, and Authorised Official details: all encrypted using libsodium secretbox with the key stored in wp-config.php. Switch between LTS, ISV, and LIVE environments safely.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ic">↺</div>
+        <h3>Refund Listener</h3>
+        <p>Monitors WooCommerce refund events and automatically flags previously-claimed donations for an R68 adjustment in the next batch keeping claims accurate without any manual intervention from your team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- INTEGRATIONS -->
+<section class="section" style="background:var(--bg-card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Integrations</span>
+      <h2>Works with your existing stack.</h2>
+      <p class="section-sub">Sky Gift Claim is a read-only consumer of SkyDonate data. No new payment flows, no schema changes: it slots into what you already have.</p>
+    </div>
+    <div class="integ-wall">
+      <div class="integ"><div class="gly wordmark">SkyDonate</div><div class="nm">SkyDonate</div></div>
+      <div class="integ"><div class="gly"><img src="assets/logos/tech/woocommerce.svg" alt="" loading="lazy"></div><div class="nm">WooCommerce</div></div>
+      <div class="integ"><div class="gly"><img src="assets/gift-aid-uk-logo.svg" alt="" loading="lazy"></div><div class="nm">HMRC</div></div>
+      <div class="integ"><div class="gly"><img src="assets/logos/tech/stripe.svg" alt="" loading="lazy"></div><div class="nm">Stripe</div></div>
+      <div class="integ"><div class="gly wordmark small">GoCardless</div><div class="nm">GoCardless</div></div>
+      <div class="integ"><div class="gly"><img src="assets/logos/tech/wordpress.svg" alt="" loading="lazy"></div><div class="nm">WordPress</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TECH SPEC -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Technical spec</span>
+      <h2>What's under the hood.</h2>
+    </div>
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-k">Plugin version</div>
+        <div class="spec-v"><code>1.10.2</code> stable</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">WordPress</div>
+        <div class="spec-v">Requires <code>6.4</code>, tested to <code>6.7</code></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">PHP</div>
+        <div class="spec-v"><code>8.1</code>, <code>8.2</code>, <code>8.3</code></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Depends on</div>
+        <div class="spec-v">SkyDonate (active, v 4.0+) · WooCommerce (active, HPOS-compatible)</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">HMRC submission</div>
+        <div class="spec-v">GovTalk XML · CHAR-CLM schema · SHA-1 IRmark</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">HMRC environments</div>
+        <div class="spec-v">LTS (dev) · ISV (HMRC integration testing) · LIVE (production)</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Credential storage</div>
+        <div class="spec-v">libsodium secretbox · encryption key in <code>wp-config.php</code></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Batch limits</div>
+        <div class="spec-v">500 donations/batch · automatic tax-year split at 6 April</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">WP-CLI</div>
+        <div class="spec-v"><code>wp sky-gift-aid build</code> · <code>submit</code> · <code>poll</code></div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Cron schedule</div>
+        <div class="spec-v">Monthly batch build · weekly option · daily watchdog for stuck submissions</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Capability</div>
+        <div class="spec-v"><code>manage_gift_aid</code> gated separately from standard WP admin roles</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Schema</div>
+        <div class="spec-v">4 plugin-owned tables · zero writes to SkyDonate or WooCommerce schema</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Exports</div>
+        <div class="spec-v">CSV (audit log + submission history) · R68GAD .ods schedule per sub-claim</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Licence</div>
+        <div class="spec-v">GPLv2 or later full source code, no obfuscation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COMPAT & LICENSING -->
+<section class="section" style="padding-top:0">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Licensing</span>
+      <h2>Annual licence. No kill switch.</h2>
+      <p class="section-sub">Same model as all our plugins: per-site licence, updates through WP admin, plugin keeps working after expiry.</p>
+    </div>
+    <div class="compat-grid">
+      <div class="compat">
+        <div class="compat-head">
+          <h3>Requirements</h3>
+          <span class="pill">Must-have</span>
+        </div>
+        <div class="compat-body">
+          <div class="row">
+            <div class="k">SkyDonate</div>
+            <div class="v">Active · v 4.0 or later</div>
+            <div class="compat-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div>
+          </div>
+          <div class="row">
+            <div class="k">WooCommerce</div>
+            <div class="v">HPOS-compatible, 8.x+</div>
+            <div class="compat-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div>
+          </div>
+          <div class="row">
+            <div class="k">WordPress</div>
+            <div class="v"><code>6.4</code> – <code>6.7</code></div>
+            <div class="compat-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div>
+          </div>
+          <div class="row">
+            <div class="k">PHP</div>
+            <div class="v"><code>8.1</code>, <code>8.2</code>, <code>8.3</code></div>
+            <div class="compat-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div>
+          </div>
+          <div class="row">
+            <div class="k">HMRC registration</div>
+            <div class="v">Charity must be HMRC-registered for Gift Aid</div>
+            <div class="compat-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 8.5 6.5 12 13 4.5"/></svg></div>
+          </div>
+        </div>
+      </div>
+      <div class="compat">
+        <div class="compat-head">
+          <h3>Licence &amp; support</h3>
+          <span class="pill">Annual</span>
+        </div>
+        <div class="compat-body">
+          <div class="row">
+            <div class="k">Licence term</div>
+            <div class="v">12 months, auto-renews unless cancelled</div>
+            <div></div>
+          </div>
+          <div class="row">
+            <div class="k">Updates</div>
+            <div class="v">Delivered through the WordPress admin updater</div>
+            <div></div>
+          </div>
+          <div class="row">
+            <div class="k">Support</div>
+            <div class="v">Email &amp; portal, 24-hour response on business days</div>
+            <div></div>
+          </div>
+          <div class="row">
+            <div class="k">After expiry</div>
+            <div class="v">Plugin keeps working; updates &amp; support stop</div>
+            <div></div>
+          </div>
+          <div class="row">
+            <div class="k">Onboarding</div>
+            <div class="v">White-glove setup: install, config &amp; HMRC ISV sandbox test run</div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>FAQ</span>
+      <h2>Gift Aid questions, answered.</h2>
+    </div>
+    <div id="faqList" class="faq-wrap">
+
+      <div class="faq-item open">
+        <div class="faq-head">
+          <div class="faq-q">Do I need SkyDonate to use Sky Gift Claim?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes. Sky Gift Claim is a read-only consumer of SkyDonate's donation and Gift Aid opt-in data. It reads from SkyDonate's WooCommerce order meta without making any writes to SkyDonate's schema but SkyDonate must be active and configured on the same WordPress install.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Does the plugin submit directly to HMRC, or via a third-party portal?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Directly to HMRC's Transaction Engine via signed GovTalk XML with a correct SHA-1 IRmark. There's no third-party intermediary submissions go from your WordPress server straight to HMRC. Sky Web Design is officially registered with HMRC as an approved software vendor, so your claims are processed through a recognised submission route. All credentials are encrypted with libsodium and stored on your own server.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">What happens to refunded donations?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Sky Gift Claim listens to WooCommerce refund events and automatically flags any previously-claimed donations for an R68 adjustment in the next batch. You don't need to manually track refunds the plugin handles it without any intervention from your team.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">How does address validation work?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">The eligibility engine applies HMRC's Non-Form Validation Rules to every donor record. Rows that fail missing postcode, commas in house number, non-UK addresses, and so on surface in a "Needs Repair" tab with suggested corrections. Google Address Validation is only called when you explicitly apply a fix, not on every page load, so a repair session is fast even with large batches.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Can I test against HMRC's sandbox before going live?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Yes. The plugin ships with three environment modes: LTS (development), ISV (HMRC integration testing), and LIVE (production). We strongly recommend running at least one full claim cycle through ISV before switching to LIVE. Our white-glove onboarding includes an ISV test run as standard.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">Does GASDS (small donations top-up) work?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Not yet GASDS is out of scope for v1. The GovTalk XML schema supports it and it's on the roadmap. If GASDS is a hard requirement, <a href="start-a-project.html">talk to us</a> about the timeline and we'll give you an honest answer.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">What data is shared with Sky Web Design?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Nothing beyond a licence-key check. Your donation data, donor details, and HMRC credentials never leave your server they go directly from your WordPress install to HMRC's Transaction Engine. We have zero visibility into your claim data.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-head">
+          <div class="faq-q">What if my HMRC credentials change?</div>
+          <div class="faq-tog"></div>
+        </div>
+        <div class="faq-body">
+          <div class="faq-body-inner">Update them in Gift Aid → Settings. The Settings page re-encrypts credentials with libsodium on save. If you regenerate the encryption key in <code>wp-config.php</code>, the stored credentials become unreadable and must be re-entered the plugin warns you before regeneration to prevent accidental lockout.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="section">
+  <div class="shell">
+    <div class="cta">
+      <div class="cta-c">
+        <h2>Stop leaving Gift Aid on the table.</h2>
+        <p>Sky Gift Claim works alongside SkyDonate to automate everything from donor eligibility to HMRC submission. Get set up in a day: including a full ISV sandbox test run.</p>
+        <div class="cta-ctas">
+          <a href="start-a-project.html" class="cta-btn">Get Sky Gift Claim <span>→</span></a>
+          <a href="products.html" class="cta-ghost">View all products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, Flutter apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="services.html#mobile-apps">Mobile apps</a></li>
+          <li><a href="services.html#seo">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="assets/js/site.js"></script>
+
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services · Sky Web Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-800.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="assets/fonts/klarheit-grotesk-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/css/style.css?v=20260507">
+<style>
+/* Page-specific styles for services.html */
+
+/* breadcrumb page-specific variant with sep margins */
+.crumbs{padding:40px 0 0;font-size:13px;color:var(--ink-dim)}
+.crumbs .sep{margin:0 8px;color:var(--ink-mute)}
+
+/* page hero */
+.ph{padding:40px 0 ;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:center}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--brand-tint);color:var(--brand);font-size:12px;font-weight:500;margin-bottom:20px;align-self:flex-start;width:fit-content}
+.ph h1{font-weight:800;font-size:clamp(32px,4vw,55px);letter-spacing:-0.01em;line-height:1.2;margin-bottom:20px}
+.ph-sub{font-size:18px;color:var(--ink-dim);line-height:1.55;max-width:52ch;margin-bottom:28px}
+.ph-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.ph-visual{position:relative;min-width:0}
+@media(max-width:900px){.ph{grid-template-columns:1fr;padding:32px 0 48px;gap:32px}.ph-visual{min-width:0}}
+.code-card{background:var(--code-bg);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-md)}
+.code-top{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.code-dots{display:flex;gap:6px}
+.code-dots span{width:10px;height:10px;border-radius:50%;background:#FF7A7A}
+.code-dots span:nth-child(2){background:#FFB84D}
+.code-dots span:nth-child(3){background:#2FB27B}
+.code-title{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.5);margin-left:8px}
+.code-body{padding:20px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:#D4D8DD;overflow-x:auto}
+.code-body .c{color:#6B7280}
+.code-body .k{color:#C084FC}
+.code-body .s{color:#86EFAC}
+.code-body .f{color:#93C5FD}
+.code-body .n{color:#FDA4AF}
+.code-body .v{color:#FDBA74}
+
+/* donate widget (ph-visual mockup) */
+.donate-widget{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:16px;max-width:440px}
+.dw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.dw-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:4px}
+.dw-campaign{font-size:16px;font-weight:600;letter-spacing:-0.01em;color:var(--ink)}
+.dw-badge{font-family:var(--mono);font-size:10px;letter-spacing:0.08em;color:var(--green);background:color-mix(in oklab, var(--green) 12%, transparent);padding:4px 8px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.dw-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+.dw-tabs{display:flex;background:var(--bg-soft);border-radius:999px;padding:4px;gap:2px}
+.dw-tab{flex:1;border:0;background:transparent;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--ink-dim);cursor:pointer;transition:all .16s;font-family:inherit}
+.dw-tab:hover{color:var(--ink)}
+.dw-tab.active{background:var(--ink);color:var(--nav-cta-ink);box-shadow:0 1px 2px rgba(14,17,22,0.08)}
+.dw-label{font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-mute);margin-top:2px;margin-bottom:-6px}
+.dw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dw-amt{border:1px solid var(--line);background:var(--bg-card);padding:14px 10px;border-radius:12px;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .14s;font-family:inherit;letter-spacing:-0.01em;position:relative}
+.dw-amt .c{color:var(--ink-mute);font-weight:500;margin-right:1px}
+.dw-amt:hover{border-color:var(--ink-dim)}
+.dw-amt.selected{border-color:var(--ink);border-width:2px;padding:13px 9px;background:var(--bg)}
+.dw-amt-other{color:var(--ink-dim);font-size:14px;font-weight:500}
+.dw-ga{display:flex;gap:10px;align-items:flex-start;background:var(--bg-soft);border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;cursor:pointer}
+.dw-check{width:18px;height:18px;border-radius:5px;background:var(--ink);color:var(--nav-cta-ink);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.dw-check svg{width:12px;height:12px}
+.dw-ga-txt{font-size:13px;color:var(--ink-dim);line-height:1.5}
+.dw-ga-txt strong{color:var(--ink);font-weight:600}
+.dw-total{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.dw-total-k{font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:2px}
+.dw-total-v{font-size:28px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1}
+.dw-total-dec{color:var(--ink-mute);font-weight:500}
+.dw-cta{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:999px;background:var(--ink);color:var(--nav-cta-ink);font-size:14px;font-weight:500;border:0;cursor:pointer;transition:all .16s;font-family:inherit;white-space:nowrap}
+.dw-cta svg{width:14px;height:14px}
+.dw-cta:hover{background:var(--brand)}
+.dw-cta span{margin-left:2px}
+@media(max-width:720px){.donate-widget{max-width:none}.dw-total{flex-direction:column;align-items:stretch;gap:12px}.dw-cta{justify-content:center}}
+
+/* sections */
+.section{padding:80px 0}
+.section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:44px}
+.section-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--bg-card);border:1px solid var(--line);color:var(--ink-dim);font-size:12px;font-weight:500}
+.section-eyebrow .d{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.section h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;max-width:22ch;line-height:1.2}
+.section-sub{font-size:17px;color:var(--ink-dim);max-width:52ch;line-height:1.55}
+
+/* product grid */
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.prod{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;transition:all .22s}
+.prod:hover{border-color:#D3CEC0;transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.prod-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;font-size:16px}
+.prod-icon.blue{background:var(--brand-tint);color:var(--brand)}
+.prod-icon.amber{background:var(--amber-tint);color:#C48318}
+.prod-icon.green{background:#DDF2E8;color:#1E8D5E}
+.prod-icon.purple{background:#ECE4FF;color:#6540C7}
+.prod-icon.rose{background:#FFE0E0;color:#C64949}
+.prod-icon.slate{background:var(--bg-soft);color:var(--ink-dim)}
+.prod-version{font-family:var(--mono);font-size:11px;color:var(--ink-mute);background:var(--bg-soft);padding:4px 8px;border-radius:6px}
+.prod h3{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:8px}
+.prod .tag{font-size:12px;color:var(--brand);font-weight:500;margin-bottom:12px}
+.prod p{font-size:14.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:16px}
+.prod-bul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-direction:column;gap:8px}
+.prod-bul li{font-size:13.5px;color:var(--ink);display:flex;align-items:flex-start;gap:10px}
+.prod-bul li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--brand-tint);margin-top:2px;flex-shrink:0;position:relative;background-image:radial-gradient(circle,var(--brand) 30%,transparent 31%)}
+.prod-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.prod-stat{color:var(--ink-dim)}
+.prod-stat strong{color:var(--ink);font-weight:600}
+.prod-link{color:var(--brand);font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:gap .18s}
+.prod:hover .prod-link{gap:10px}
+@media(max-width:900px){.prods{grid-template-columns:1fr}}
+
+/* capabilities */
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cap{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.cap-ic{width:40px;height:40px;border-radius:10px;background:var(--bg-soft);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:600;color:var(--brand);margin-bottom:16px}
+.cap h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.cap p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+@media(max-width:900px){.caps{grid-template-columns:1fr}}
+
+/* spec list */
+.spec{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:0;overflow:hidden}
+.spec-row{display:grid;grid-template-columns:200px 1fr;padding:20px 28px;border-bottom:1px solid var(--line-soft);gap:24px;align-items:start}
+.spec-row:last-child{border-bottom:0}
+.spec-k{font-family:var(--mono);font-size:12px;color:var(--ink-mute);text-transform:uppercase;letter-spacing:0.06em;padding-top:2px}
+.spec-v{font-size:15px;color:var(--ink);line-height:1.55}
+.spec-v code{font-family:var(--mono);font-size:13px;background:var(--bg-soft);padding:2px 7px;border-radius:5px}
+@media(max-width:720px){.spec-row{grid-template-columns:1fr;gap:4px}}
+
+/* process */
+.pp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pp-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative}
+.pp-n{width:40px;height:40px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-bottom:16px}
+.pp-card h3{font-size:17px;font-weight:600;margin-bottom:8px}
+.pp-card p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+@media(max-width:900px){.pp{grid-template-columns:1fr}}
+
+/* cta */
+.cta{background:linear-gradient(135deg,var(--brand) 0%,#1A3BC7 100%);color:#fff;border-radius:32px;padding:64px 48px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.08);top:-200px;left:-100px}
+.cta-c{position:relative;z-index:1}
+.cta h2{font-family:var(--heading);font-size:clamp(26px,3.2vw,40px);letter-spacing:-0.01em;font-weight:600;line-height:1.2;margin:0 auto 20px;max-width:22ch}
+.cta p{opacity:.9;margin-bottom:28px;font-size:17px;max-width:52ch;margin-left:auto;margin-right:auto;line-height:1.55}
+.cta-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta-btn{background:#fff;color:var(--brand);padding:14px 26px;border-radius:999px;font-weight:500;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.cta-ghost{color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;border:1px solid rgba(255,255,255,0.3);white-space:nowrap}
+
+/* footer mini */
+.foot{padding:48px 0 36px;border-top:1px solid var(--line);margin-top:64px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink-dim)}
+.foot .legal{display:flex;gap:20px;flex-wrap:wrap}
+
+/* services hero visual stacked cards */
+.svc-stack{position:relative;height:360px;max-width:460px}
+.svc-stack-card{position:absolute;background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px;box-shadow:var(--shadow-md);width:78%;transition:transform .3s cubic-bezier(.22,.8,.26,1)}
+.svc-stack-card.s1{top:0;left:0;transform:rotate(-3deg)}
+.svc-stack-card.s2{top:70px;right:0;transform:rotate(2.5deg)}
+.svc-stack-card.s3{top:150px;left:6%;transform:rotate(-1.5deg)}
+.svc-stack-card.s4{top:230px;right:4%;transform:rotate(3deg)}
+.svc-stack:hover .svc-stack-card{transform:rotate(0)}
+.svc-stack:hover .svc-stack-card.s1{top:-6px}
+.svc-stack:hover .svc-stack-card.s2{top:74px}
+.svc-stack:hover .svc-stack-card.s3{top:154px}
+.svc-stack:hover .svc-stack-card.s4{top:234px}
+.ssc-head{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink-mute);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px}
+.ssc-dot{width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.svc-stack-card.s2 .ssc-dot{background:var(--amber)}
+.svc-stack-card.s3 .ssc-dot{background:var(--green)}
+.svc-stack-card.s4 .ssc-dot{background:var(--rose)}
+.ssc-big{font-size:22px;font-weight:600;letter-spacing:-0.02em;margin-bottom:4px}
+.ssc-sub{font-size:13.5px;color:var(--ink-dim)}
+@media(max-width:900px){
+  .svc-stack{height:auto;max-width:none;display:flex;flex-direction:column;gap:10px}
+  .svc-stack-card{position:static;width:100%;transform:none !important}
+}
+
+
+/* ==== stats band ==== */
+.stats-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0;background:var(--bg-card)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stats-grid > div{padding:12px 24px;border-right:1px solid var(--line-soft);display:flex;flex-direction:column;gap:6px}
+.stats-grid > div:last-child{border-right:0}
+.stat-n{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-0.03em;line-height:1;color:var(--ink)}
+.stat-n .u{color:var(--brand);font-weight:500;margin-left:1px}
+.stat-l{font-size:13px;color:var(--ink-dim);letter-spacing:-0.005em}
+@media(max-width:720px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:0}.stats-grid > div{border-right:0;border-bottom:1px solid var(--line-soft);padding:18px 20px}.stats-grid > div:nth-child(odd){border-right:1px solid var(--line-soft)}.stats-grid > div:nth-last-child(-n+2){border-bottom:0}}
+
+/* ==== industries ==== */
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ind{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px;transition:all .2s;position:relative;overflow:hidden}
+.ind:hover{border-color:#D3CEC0;transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.ind-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.ind-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:15px}
+.ind-ic.a{background:var(--brand-tint);color:var(--brand)}
+.ind-ic.b{background:var(--amber-tint);color:#C48318}
+.ind-ic.c{background:#DDF2E8;color:#1E8D5E}
+.ind-ic.d{background:#ECE4FF;color:#6540C7}
+.ind-ic.e{background:#FFE0E0;color:#C64949}
+.ind-ic.f{background:var(--bg-soft);color:var(--ink-dim)}
+.ind h3{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.ind p{font-size:14px;color:var(--ink-dim);line-height:1.55}
+.ind-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ind-tag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:5px;background:var(--bg-soft);color:var(--ink-dim)}
+@media(max-width:900px){.inds{grid-template-columns:1fr}}
+
+/* ==== quote engagement cards ==== */
+.engs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.eng{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 28px;display:flex;flex-direction:column;position:relative}
+.eng.featured{border-color:var(--ink);box-shadow:var(--shadow-md);background:var(--bg-card);transform:translateY(-4px)}
+.eng.featured::before{content:"Most common";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--nav-cta-ink);font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.eng-eyebrow{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;font-weight:600}
+.eng h3{font-size:22px;font-weight:600;letter-spacing:-0.015em;margin-bottom:8px}
+.eng .quote-line{font-size:24px;font-weight:600;letter-spacing:-0.015em;color:var(--ink);margin-bottom:8px}
+.eng .quote-note{font-size:13px;color:var(--ink-mute);margin-bottom:18px;line-height:1.45}
+.eng-desc{font-size:14.5px;color:var(--ink-dim);line-height:1.55;margin-bottom:20px}
+.eng-list{list-style:none;padding:0;margin:0 0 26px;display:flex;flex-direction:column;gap:9px}
+.eng-list li{font-size:13.5px;color:var(--ink);display:flex;gap:10px;align-items:flex-start}
+.eng-list li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--brand-tint) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="%232E5BFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>') center/10px no-repeat;margin-top:2px;flex-shrink:0}
+.eng-cta{margin-top:auto;display:inline-flex;justify-content:center;gap:6px;padding:13px 18px;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px;transition:all .16s;text-align:center}
+.eng-cta:hover{border-color:var(--ink);background:var(--bg-soft)}
+.eng.featured .eng-cta{background:var(--ink);color:var(--nav-cta-ink);border-color:var(--ink)}
+.eng.featured .eng-cta:hover{background:var(--brand);border-color:var(--brand)}
+@media(max-width:900px){.engs{grid-template-columns:1fr}.eng.featured{transform:none}}
+
+/* ==== service stack system ==== */
+.service-stack{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}.service-stack-card{background:var(--bg-card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow-sm);min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden}.service-stack-card::before{content:"";position:absolute;inset:auto -70px -95px auto;width:205px;height:205px;border-radius:50%;background:color-mix(in oklab,var(--brand) 8%,transparent);pointer-events:none}.service-stack-card h3{font-family:var(--heading);font-size:23px;line-height:1.08;letter-spacing:-.025em;margin:0 0 12px;color:var(--ink);position:relative}.service-stack-card p{font-size:14.5px;line-height:1.6;color:var(--ink-dim);margin:0 0 20px;position:relative}.service-stack-icon{width:50px;height:50px;border-radius:16px;background:var(--ink);color:var(--nav-cta-ink);display:flex;align-items:center;justify-content:center;margin-bottom:20px;box-shadow:0 14px 34px rgba(12,15,24,.12);position:relative}.service-stack-icon svg{width:24px;height:24px}.service-logos{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;position:relative}.service-logos span,.service-logos img{height:28px;min-width:48px;border:1px solid var(--line-soft);background:var(--bg-soft);border-radius:999px;padding:6px 10px;display:flex;align-items:center;justify-content:center}.service-logos img{width:auto;max-width:78px;object-fit:contain}.service-logos span{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--ink);letter-spacing:.03em;text-transform:uppercase}
+.delivery-layer{margin-top:20px;background:var(--ink);border-radius:24px;padding:28px;color:var(--nav-cta-ink);display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:28px;align-items:center;position:relative;overflow:hidden}.delivery-layer::before{content:"";position:absolute;inset:-45% auto auto -10%;width:360px;height:360px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}.delivery-copy{position:relative;z-index:1}.delivery-copy .mini{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:10px}.delivery-copy h3{font-family:var(--heading);font-size:clamp(24px,2.3vw,34px);line-height:1.1;letter-spacing:-.025em;margin:0}.delivery-copy p{color:rgba(255,255,255,.68);line-height:1.6;margin:14px 0 0;max-width:42ch}.delivery-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.delivery-item{border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.06);border-radius:16px;padding:16px;min-height:108px;display:flex;flex-direction:column;justify-content:space-between}.delivery-item svg{width:22px;height:22px;color:#87A2FF;margin-bottom:14px}.delivery-item b{display:block;color:#fff;font-size:14px;letter-spacing:-.01em}.delivery-item span{display:block;color:rgba(255,255,255,.62);font-size:12.5px;line-height:1.35;margin-top:5px}
+@media(max-width:1100px){.service-stack{grid-template-columns:repeat(2,1fr)}}@media(max-width:800px){.delivery-layer{grid-template-columns:1fr}.delivery-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.service-stack{grid-template-columns:1fr}.service-stack-card,.delivery-layer{padding:22px;border-radius:20px}.delivery-grid{grid-template-columns:1fr}.delivery-item{min-height:96px}}
+
+/* ==== featured project example banner ==== */
+.case-feat{background:var(--bg-card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch}
+.case-feat-body{padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.case-feat-eyebrow{font-family:var(--mono);font-size:11px;color:var(--brand);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px}
+.case-feat h3{font-size:clamp(26px,3vw,36px);letter-spacing:-0.025em;line-height:1.1;font-weight:600;margin-bottom:14px;max-width:22ch}
+.case-feat p.lead{font-size:16px;color:var(--ink-dim);line-height:1.55;margin-bottom:22px;max-width:48ch}
+.case-feat-metrics{display:flex;gap:32px;margin-bottom:24px;flex-wrap:wrap}
+.case-feat-metrics > div{display:flex;flex-direction:column;gap:2px}
+.cfm-n{font-size:24px;font-weight:600;letter-spacing:-0.02em;color:var(--ink)}
+.cfm-n .u{color:var(--brand)}
+.cfm-l{font-size:12px;color:var(--ink-mute);font-family:var(--mono);letter-spacing:0.06em;text-transform:uppercase}
+.case-feat-visual{background:linear-gradient(135deg, var(--brand) 0%, #1A3BC7 100%);position:relative;display:flex;align-items:center;justify-content:center;padding:48px;min-height:360px}
+.case-feat-visual::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.08);top:-80px;right:-60px}
+.case-quote{position:relative;color:#fff;max-width:340px;z-index:1}
+.case-quote .qm{font-family:var(--mono);font-size:60px;line-height:1;opacity:.3;margin-bottom:4px}
+.case-quote blockquote{margin:0 0 20px;font-size:18px;line-height:1.45;letter-spacing:-0.015em;font-weight:500}
+.case-quote cite{font-style:normal;display:flex;align-items:center;gap:12px;font-size:13px}
+.case-quote cite .av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-family:var(--mono);font-size:13px}
+.case-quote cite .nm{display:block;font-weight:600}
+.case-quote cite .ro{opacity:.8;font-size:12.5px}
+@media(max-width:900px){.case-feat{grid-template-columns:1fr}.case-feat-body{padding:36px 28px}.case-feat-visual{min-height:280px;padding:36px 28px}}
+
+/* ==== faq ==== */
+.faq{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;transition:all .22s}
+.faq details[open]{border-color:#D3CEC0;box-shadow:var(--shadow-sm)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px;font-weight:500;letter-spacing:-0.01em;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:18px;height:18px;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat;flex-shrink:0;transition:transform .22s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq-body{padding:0 26px 22px;color:var(--ink-dim);font-size:14.5px;line-height:1.65;max-width:64ch}
+.faq-body a{color:var(--brand);border-bottom:1px solid color-mix(in oklab,var(--brand) 30%,transparent)}
+.faq-body a:hover{border-color:var(--brand)}
+.faq-body p+p{margin-top:10px}
+
+
+
+/* note: .foot-brand .foot-logo img here does not apply the invert filter (page uses color-invertible SVG) */
+.foot-brand .foot-logo img{filter:none}
+
+/* TYPOGRAPHY CONSISTENCY PASS */
+.ph h1,.pp-hero h1,.about-lede h1,.title h1,.page-hero h1,.hero h1{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.ph h1,.page-hero h1,.hero h1{font-size:clamp(44px,5.2vw,76px)}
+.pp-hero h1,.about-lede h1,.title h1{font-size:clamp(44px,5.2vw,76px)}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-family:var(--display);font-weight:800;letter-spacing:-0.03em;line-height:1.08}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(30px,3.4vw,48px)}
+.section-sub,.section-head-left p,.ph-sub,.pp-sub,.hero-sub,.page-hero .sub{font-family:var(--sans);font-size:clamp(16px,1.3vw,18px);line-height:1.58}
+
+/* TITLE COMPACT PASS: keep hero and major section titles readable, not bulky. */
+.hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{
+  font-size:clamp(36px,3.9vw,58px)!important;
+  line-height:1.05!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+.section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{
+  font-size:clamp(28px,2.6vw,40px)!important;
+  line-height:1.08!important;
+  letter-spacing:-0.025em!important;
+  max-width:min(100%,30ch)!important;
+  text-wrap:balance;
+}
+@media(max-width:700px){
+  .hero h1,.ph h1,.pp-hero h1,.page-hero h1,.about-lede h1,.title h1{font-size:clamp(32px,10vw,44px)!important;line-height:1.06!important;max-width:100%!important}
+  .section h2,.section-head h2,.section-head-left h2,.cta h2,.cta-band h2,.cta-slim h2,.audience h2,.mig-info h2{font-size:clamp(26px,8vw,34px)!important;max-width:100%!important}
+}
+
+
+/* FAQ LAYOUT FIX: consistent padding, no clipped open answers, reserved icon column. */
+.faq,.faq-wrap,.faq-lite{max-width:min(100%,1080px)!important;margin-left:auto!important;margin-right:auto!important}
+.faq details,.faq-item,.faq-lite details{border-radius:20px!important}
+.faq details[open],.faq-item.open,.faq-lite details[open]{box-shadow:var(--shadow-sm)!important;border-color:#D3CEC0!important}
+.faq summary{position:relative!important;padding:26px 76px 26px 28px!important;min-height:76px!important;align-items:center!important;font-size:clamp(16px,1.45vw,21px)!important;font-weight:650!important;line-height:1.24!important}
+.faq summary::after{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:22px!important;height:22px!important;margin:0!important;flex:0 0 auto!important}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}
+.faq details:not([open]) .faq-body{display:none!important;max-height:0!important;overflow:hidden!important;padding:0!important}
+.faq details[open] .faq-body{display:block!important;padding:0 76px 28px 28px!important;max-width:none!important;overflow:visible!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.25vw,18px)!important;line-height:1.65!important}
+.faq details[open] .faq-body p{margin:0!important;max-width:78ch!important}
+.faq-head{position:relative!important;padding:24px 76px 24px 28px!important;min-height:76px!important;gap:18px!important;align-items:center!important}
+.faq-q{font-size:clamp(16px,1.35vw,20px)!important;line-height:1.25!important;font-weight:650!important;max-width:78ch!important}
+.faq-tog{position:absolute!important;right:28px!important;top:50%!important;transform:translateY(-50%)!important;width:24px!important;height:24px!important;background:transparent!important;border-radius:0!important;color:var(--ink-dim)!important}
+.faq-tog::before,.faq-tog::after{background:currentColor!important;width:18px!important;height:2px!important;left:3px!important;top:11px!important;border-radius:2px!important}.faq-tog::after{width:2px!important;height:18px!important;left:11px!important;top:3px!important}
+.faq-item.open .faq-tog{transform:translateY(-50%) rotate(45deg)!important;color:var(--ink-dim)!important;background:transparent!important}.faq-item.open .faq-tog::after{transform:none!important}
+.faq-wrap .faq-body{display:none!important;padding:0!important;max-height:0!important;overflow:hidden!important;transition:max-height .25s ease!important}
+.faq-wrap .faq-item.open .faq-body{display:block!important;max-height:none!important;overflow:visible!important}
+.faq-wrap .faq-body-inner{padding:0 76px 28px 28px!important;max-width:78ch!important;color:var(--ink-dim)!important;font-size:clamp(15px,1.15vw,17px)!important;line-height:1.65!important}
+.faq-lite{gap:14px!important}.faq-lite details{background:var(--bg-card)!important;border:1px solid var(--line)!important;padding:0!important;overflow:hidden!important}.faq-lite summary{position:relative!important;list-style:none!important;padding:22px 68px 22px 24px!important;min-height:70px!important;font-weight:650!important;line-height:1.25!important}.faq-lite summary::-webkit-details-marker{display:none!important}.faq-lite summary::after{content:""!important;position:absolute!important;right:24px!important;top:50%!important;width:18px!important;height:18px!important;transform:translateY(-50%)!important;background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%235C6168" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>') center/contain no-repeat!important}.faq-lite details[open] summary::after{transform:translateY(-50%) rotate(45deg)!important}.faq-lite p{padding:0 68px 24px 24px!important;margin:0!important;color:var(--ink-dim)!important;line-height:1.65!important;max-width:78ch!important}
+@media(max-width:640px){.faq summary,.faq-head{padding:20px 56px 20px 20px!important;min-height:66px!important}.faq summary::after,.faq-tog{right:20px!important}.faq details[open] .faq-body{padding:0 20px 22px 20px!important}.faq-wrap .faq-body-inner{padding:0 20px 22px 20px!important}.faq-lite summary{padding:20px 54px 20px 20px!important}.faq-lite summary::after{right:20px!important}.faq-lite p{padding:0 20px 22px 20px!important}}
+
+</style>
+<script>(function(){try{var t=localStorage.getItem('sky-theme')||'light';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();</script>
+</head>
+<body>
+
+<div class="nav-row">
+  <a href="index.html" class="nav-brand-out" aria-label="Sky Web Design">
+    <img src="assets/sky-logo-header.svg" alt="Sky Web Design">
+  </a>
+  <header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand-in" aria-label="Sky Web Design"><img src="assets/sky-logo-icon.svg" alt="Sky Web Design"></a>
+      <button class="nav-burger" aria-label="Menu" onclick="toggleNav()"><span></span><span></span><span></span></button>
+    <nav class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn active">Services<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Build</div>
+            <a class="drop-item" href="website-design.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20"/></svg></span><span class="drop-item-text"><span>Website Design</span><span class="drop-item-desc">WordPress · Laravel · Next.js</span></span></a>
+            <a class="drop-item" href="custom-plugins.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span class="drop-item-text"><span>Custom Plugins</span><span class="drop-item-desc">PHP · WooCommerce</span></span></a>
+            <a class="drop-item" href="mobile-apps.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Mobile Apps</span><span class="drop-item-desc">iOS · Android</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Growth</div>
+            <a class="drop-item" href="seo-analytics.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="drop-item-text"><span>SEO &amp; Analytics</span><span class="drop-item-desc">GA4 · Core Web Vitals</span></span></a>
+            <a class="drop-item" href="ux-design.html"><span class="drop-icon rose"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="drop-item-text"><span>UX / UI Design</span><span class="drop-item-desc">Figma · Branding</span></span></a>
+            <a class="drop-item" href="charity-management.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span class="drop-item-text"><span>Charity Management</span><span class="drop-item-desc">SkyDonate · Gift Aid</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Strategy</div>
+            <a class="drop-item" href="technical-consulting.html"><span class="drop-icon slate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span class="drop-item-text"><span>Technical Consulting</span><span class="drop-item-desc">Audits · Security</span></span></a>
+            <a class="drop-item active" href="services.html"><span class="drop-icon blue"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="drop-item-text"><span>All Services</span><span class="drop-item-desc">Compare every service</span></span></a>
+                            <div class="mega-col-footer"><a href="start-a-project.html">Start a project <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Hosting<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:840px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Managed</div>
+            <a class="drop-item" href="hosting-managed.html"><span class="drop-icon green"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="5" rx="1"/><rect x="2" y="11" width="20" height="5" rx="1"/><circle cx="6" cy="5.5" r=".6" fill="currentColor" stroke="none"/><circle cx="6" cy="13.5" r=".6" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Managed Hosting</span><span class="drop-item-desc">Starter · Growth · Business</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-managed.html">From £19/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">VPS</div>
+            <a class="drop-item" href="hosting-vps.html"><span class="drop-icon amber"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="22" height="6" rx="1"/><rect x="1" y="13" width="22" height="6" rx="1"/></svg></span><span class="drop-item-text"><span>Cloud VPS</span><span class="drop-item-desc">Root SSH · managed stack</span></span></a>
+              <div class="mega-col-footer"><a href="hosting-vps.html">From £39/mo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Dedicated</div>
+            <a class="drop-item" href="hosting-dedicated.html"><span class="drop-icon purple"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span><span class="drop-item-text"><span>Dedicated Servers</span><span class="drop-item-desc">Bare metal · no tenants</span></span></a>
+                            <div class="mega-col-footer"><a href="hosting.html">Compare hosting <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="nav-drop">
+          <button class="nav-link nav-drop-btn">Products<svg class="drop-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-drop-menu" style="width:920px">
+          <div class="mega-arrow"></div>
+          <div class="mega-inner">
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Flagship</div>
+              <a class="drop-item" href="skydonate.html"><span class="drop-icon green">£</span><span class="drop-item-text"><span>SkyDonate</span><span class="drop-item-desc">Donation platform</span></span></a>
+              <a class="drop-item" href="sky360.html"><span class="drop-icon amber"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky360</span><span class="drop-item-desc">Business toolkit</span></span></a>
+              <a class="drop-item" href="sky-gift-claim.html"><span class="drop-icon purple">GA</span><span class="drop-item-text"><span>Sky Gift Claim</span><span class="drop-item-desc">Gift Aid companion</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Bookings</div>
+              <a class="drop-item" href="sky-clinic-booking.html"><span class="drop-icon rose"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8h-8V4Z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Clinic Booking</span><span class="drop-item-desc">Appointments · payments</span></span></a>
+              <a class="drop-item" href="sky-training-bookings.html"><span class="drop-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></span><span class="drop-item-text"><span>Sky Training Bookings</span><span class="drop-item-desc">Courses · certificates</span></span></a>
+              <a class="drop-item" href="sky-car-rental-quote.html"><span class="drop-icon amber">RQ</span><span class="drop-item-text"><span>Sky Car Rental Quote</span><span class="drop-item-desc">Quote to payment</span></span></a>
+            </div>
+            <div class="mega-col" style="flex:1">
+              <div class="mega-col-head">Operations</div>
+              <a class="drop-item" href="sky-salon-locator.html"><span class="drop-icon purple">⌖</span><span class="drop-item-text"><span>Sky Salon Locator</span><span class="drop-item-desc">Directory · map</span></span></a>
+              <a class="drop-item" href="sky-prayer-timetable.html"><span class="drop-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3 6.8 6.8 0 0 0 21 12.8Z"/></svg></span><span class="drop-item-text"><span>Sky Prayer Timetable</span><span class="drop-item-desc">City prayer pages</span></span></a>
+              <a class="drop-item" href="nursery360.html"><span class="drop-icon slate">N</span><span class="drop-item-text"><span>Nursery360</span><span class="drop-item-desc">Waiting list CRM</span></span></a>
+              <div class="mega-col-footer"><a href="products.html">All products <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div>
+            </div>
+          </div>
+
+        </div>
+        </div>
+        <a class="nav-link" href="about.html">About</a>
+      </nav>
+    <div style="display:flex;align-items:center">
+      <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <a href="start-a-project.html" class="nav-cta">Start a project <span>&rarr;</span></a>
+    </div>
+  </div>
+  </header>
+</div>
+
+<div class="shell">
+  <div class="crumbs">
+    <a href="index.html">Home</a><span class="sep">/</span>
+    <span>Services</span>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="ph">
+    <div>
+      <div class="ph-eyebrow"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg> What we do</div>
+      <h1>Websites, apps, plugins: built properly.</h1>
+      <p class="ph-sub">Sky Web Design is a small, senior team that builds websites, custom plugins, mobile apps, and commercial platforms. Fixed-cost, fully documented, no offshore handoffs you talk to the engineer writing your code.</p>
+      <div class="ph-ctas">
+        <a href="#services" class="btn-primary">Browse services <span>→</span></a>
+        <a href="products.html" class="btn-ghost">Looking for our products?</a>
+      </div>
+    </div>
+    <div class="ph-visual">
+      <div class="svc-stack">
+        <div class="svc-stack-card s1">
+          <div class="ssc-head">
+            <span class="ssc-dot"></span>
+            <span class="ssc-k">wordpress</span>
+          </div>
+          <div class="ssc-big">Websites</div>
+          <div class="ssc-sub">Elementor Pro · ACF · custom themes</div>
+        </div>
+        <div class="svc-stack-card s2">
+          <div class="ssc-head">
+            <span class="ssc-dot"></span>
+            <span class="ssc-k">plugins</span>
+          </div>
+          <div class="ssc-big">Custom builds</div>
+          <div class="ssc-sub">PHP 8.2 · PSR-12 · PHPUnit tested</div>
+        </div>
+        <div class="svc-stack-card s3">
+          <div class="ssc-head">
+            <span class="ssc-dot"></span>
+            <span class="ssc-k">apps</span>
+          </div>
+          <div class="ssc-big">iOS &amp; Android</div>
+          <div class="ssc-sub">React Native · native SDKs</div>
+        </div>
+        <div class="svc-stack-card s4">
+          <div class="ssc-head">
+            <span class="ssc-dot"></span>
+            <span class="ssc-k">charity</span>
+          </div>
+          <div class="ssc-big">Giving platforms</div>
+          <div class="ssc-sub">Gift Aid · donor CRM · Stripe</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- STATS BAND -->
+<div class="stats-band">
+  <div class="shell">
+    <div class="stats-grid">
+      <div>
+        <div class="stat-n">12<span class="u">yrs</span></div>
+        <div class="stat-l">Building websites since 2013</div>
+      </div>
+      <div>
+        <div class="stat-n">150<span class="u">+</span></div>
+        <div class="stat-l">Sites shipped &amp; still running</div>
+      </div>
+      <div>
+        <div class="stat-n">2.3M<span class="u">+</span></div>
+        <div class="stat-l">Processed through client platforms</div>
+      </div>
+      <div>
+        <div class="stat-n">100<span class="u">%</span></div>
+        <div class="stat-l">UK-based, senior team</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES GRID -->
+<section class="section" id="services">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Eight services</span>
+      <h2>Everything we do, in one place.</h2>
+      <p class="section-sub">Pick a service for detail, or book a scope call and we'll match the right discipline to the job.</p>
+    </div>
+
+    <div class="prods">
+      <div class="prod" id="wordpress">
+        <div class="prod-top">
+          <div class="prod-icon blue">W</div>
+          <div class="prod-version">websites</div>
+        </div>
+        <div class="tag">CORE</div>
+        <h3>Website design</h3>
+        <p>Elementor Pro and ACF for marketing sites, fully custom themes when the design calls for it. Performance-first, WCAG 2.2 AA, HPOS-ready when WooCommerce is in play.</p>
+        <ul class="prod-bul">
+          <li>Elementor Pro builds with custom widgets</li>
+          <li>Block-based &amp; custom themes in parallel</li>
+          <li>Core Web Vitals green on launch day</li>
+          <li>Multilingual via WPML or Polylang</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat"><strong>150+</strong> sites shipped</div>
+          <a href="website-design.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="plugins">
+        <div class="prod-top">
+          <div class="prod-icon purple">{ }</div>
+          <div class="prod-version">php 8.2+</div>
+        </div>
+        <div class="tag">FLAGSHIP</div>
+        <h3>Custom plugin development</h3>
+        <p>We build commercial-grade WordPress plugins for clients who need more than off-the-shelf. Namespaced, tested, documented: the same standard as our own product line.</p>
+        <ul class="prod-bul">
+          <li>PSR-12, strict types, PHPUnit + Playwright</li>
+          <li>Integrations: CRMs, ERPs, donor DBs, EMRs</li>
+          <li>Gutenberg blocks &amp; WooCommerce extensions</li>
+          <li>Full handover: repo, CHANGELOG, developer docs</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Fixed-cost from spec sign-off</div>
+          <a href="custom-plugins.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="mobile-apps">
+        <div class="prod-top">
+          <div class="prod-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M5 12h14"/><path d="M12 5v14"/><path d="M12 5h7v7h-7z" fill="currentColor" stroke="none"/></svg></div>
+          <div class="prod-version">ios · android</div>
+        </div>
+        <div class="tag">MOBILE</div>
+        <h3>Mobile apps</h3>
+        <p>iOS and Android apps where cross-platform makes sense (React Native, Flutter) and native where it doesn't. Paired with a WordPress or custom REST backend.</p>
+        <ul class="prod-bul">
+          <li>React Native &amp; Flutter for shared codebases</li>
+          <li>Native Swift / Kotlin when performance demands</li>
+          <li>App Store &amp; Play Store submission</li>
+          <li>Push notifications, offline-first, deep links</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Backend + app in one team</div>
+          <a href="mobile-apps.html" class="prod-link">Product page <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="hosting">
+        <div class="prod-top">
+          <div class="prod-icon amber">⎈</div>
+          <div class="prod-version">24 / 7</div>
+        </div>
+        <div class="tag">CARE PLAN</div>
+        <h3>Hosting &amp; maintenance</h3>
+        <p>Managed WordPress hosting on Cloudflare + DigitalOcean. Daily encrypted backups to S3, weekly updates, uptime monitoring, monthly health reports. Fixed monthly fee.</p>
+        <ul class="prod-bul">
+          <li>99.95% uptime target, real monitoring</li>
+          <li>Staging site for every production site</li>
+          <li>Malware scanning &amp; incident response</li>
+          <li>All Sky toolkit plugins bundled free</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Quote on support needs</div>
+          <a href="hosting.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="seo">
+        <div class="prod-top">
+          <div class="prod-icon rose">↗</div>
+          <div class="prod-version">growth</div>
+        </div>
+        <div class="tag">GROWTH</div>
+        <h3>SEO &amp; analytics</h3>
+        <p>Technical SEO audits, schema markup, Core Web Vitals fixes, GA4 + Search Console setup, conversion tracking. We report on what moved: not what's easy to measure.</p>
+        <ul class="prod-bul">
+          <li>Technical audits with a prioritised fix list</li>
+          <li>Schema, sitemaps &amp; internal linking</li>
+          <li>GA4, GSC &amp; Looker Studio dashboards</li>
+          <li>Monthly reporting you can actually read</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Pairs with <strong>Sky360</strong></div>
+          <a href="seo-analytics.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="design">
+        <div class="prod-top">
+          <div class="prod-icon slate"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 12 12 21 3 12 12 3Z"/><path d="M12 8 16 12 12 16 8 12 12 8Z"/></svg></div>
+          <div class="prod-version">figma</div>
+        </div>
+        <div class="tag">DESIGN</div>
+        <h3>UX / UI design &amp; branding</h3>
+        <p>Brand identity, design systems, and UI for the sites and apps we build. Figma handover files that developers actually like working from.</p>
+        <ul class="prod-bul">
+          <li>Brand marks, colour systems, type scales</li>
+          <li>Component libraries in Figma</li>
+          <li>Prototypes for user testing</li>
+          <li>Accessibility baked in from the start</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Design + build in one contract</div>
+          <a href="ux-design.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="consulting">
+        <div class="prod-top">
+          <div class="prod-icon blue"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+          <div class="prod-version">audit</div>
+        </div>
+        <div class="tag">CONSULTING</div>
+        <h3>Technical consulting &amp; audits</h3>
+        <p>Independent audits of inherited sites, plugin stacks, security posture or performance. Written report, prioritised fix list, no hard sell on us doing the work.</p>
+        <ul class="prod-bul">
+          <li>Security &amp; OWASP Top 10 reviews</li>
+          <li>Performance &amp; query audits</li>
+          <li>Plugin consolidation recommendations</li>
+          <li>Hand-off friendly: go anywhere with the report</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat">Scoped audit quote</div>
+          <a href="technical-consulting.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="prod" id="charity">
+        <div class="prod-top">
+          <div class="prod-icon green"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <div class="prod-version">charity</div>
+        </div>
+        <div class="tag">SPECIALISM</div>
+        <h3>Charity management</h3>
+        <p>End-to-end digital for charities: website, donation platform, Gift Aid submission, donor CRM and reporting. Built on <strong>SkyDonate</strong> and our wider toolkit.</p>
+        <ul class="prod-bul">
+          <li>SkyDonate with Stripe, GoCardless &amp; Apple Pay</li>
+          <li>HMRC Gift Aid queue &amp; submission</li>
+          <li>Campaign pages &amp; donor journeys</li>
+          <li>Safeguarding-aware content &amp; access controls</li>
+        </ul>
+        <div class="prod-foot">
+          <div class="prod-stat"><strong>2.3M+</strong> raised for clients</div>
+          <a href="charity-management.html" class="prod-link">View service <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- INDUSTRIES -->
+<section class="section" id="industries">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Who we work with</span>
+      <h2>Sectors we know inside out.</h2>
+      <p class="section-sub">We go deep where we go: we know the terminology, the compliance hurdles, and the plugins that actually work in each sector.</p>
+    </div>
+
+    <div class="inds">
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic a"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg></div>
+          <h3>Charity &amp; non-profit</h3>
+        </div>
+        <p>Donation platforms, Gift Aid, donor CRMs, campaign microsites, safeguarding-aware design. Our SkyDonate roots.</p>
+        <div class="ind-tags"><span class="ind-tag">Gift Aid</span><span class="ind-tag">SkyDonate</span><span class="ind-tag">Stripe</span></div>
+      </div>
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic b">+</div>
+          <h3>Healthcare &amp; aesthetics</h3>
+        </div>
+        <p>Patient bookings, training academies, certificates, calendar sync. Work with compliance constraints, not against them.</p>
+        <div class="ind-tags"><span class="ind-tag">Bookings</span><span class="ind-tag">Google Cal</span><span class="ind-tag">CPD</span></div>
+      </div>
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic c">⌾</div>
+          <h3>Education &amp; training</h3>
+        </div>
+        <p>Course catalogues, enrolment flows, cohort management, auto-issued certificates and learner portals built on WooCommerce.</p>
+        <div class="ind-tags"><span class="ind-tag">WooCommerce</span><span class="ind-tag">LearnDash</span><span class="ind-tag">Certificates</span></div>
+      </div>
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic d">₤</div>
+          <h3>E-commerce &amp; retail</h3>
+        </div>
+        <p>WooCommerce stores, B2B flows, subscriptions, headless fronts where they earn their keep. Tested against every Woo release.</p>
+        <div class="ind-tags"><span class="ind-tag">WooCommerce</span><span class="ind-tag">HPOS</span><span class="ind-tag">B2B</span></div>
+      </div>
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic e"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Professional services</h3>
+        </div>
+        <p>Clinics, consultancies, salons and agencies. Booking, directory, lead capture and reporting that stand up to scrutiny.</p>
+        <div class="ind-tags"><span class="ind-tag">Bookings</span><span class="ind-tag">Directories</span><span class="ind-tag">CRM</span></div>
+      </div>
+      <div class="ind">
+        <div class="ind-top">
+          <div class="ind-ic f">⌘</div>
+          <h3>Agencies (white-label)</h3>
+        </div>
+        <p>We ghost-build for agencies that need a senior WordPress partner. NDA-friendly, your brand on the deliverables.</p>
+        <div class="ind-tags"><span class="ind-tag">White-label</span><span class="ind-tag">NDA</span><span class="ind-tag">Retainer</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STANDARDS -->
+<section class="section" id="standards" style="background:var(--bg-soft);margin:0 var(--pad-x);border-radius:32px">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>How we work</span>
+      <h2>The standards every engagement runs on.</h2>
+      <p class="section-sub">Same approach whether it's a one-page site, a bespoke plugin or a full charity platform.</p>
+    </div>
+
+    <div class="spec">
+      <div class="spec-row">
+        <div class="spec-k">Team</div>
+        <div class="spec-v">You work with the engineer writing your code. No account managers, no offshore handoffs, no "let me check with the team" for a week.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Pricing</div>
+        <div class="spec-v">Fixed cost from spec sign-off. We quote before we build. If scope changes, we tell you what it costs before we touch it.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Code</div>
+        <div class="spec-v">PHP 8.2+, strict types, PSR-12. Tested with PHPUnit, WP-Browser and Playwright where it earns its keep. No anonymous-function spaghetti.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Security</div>
+        <div class="spec-v">Nonce on every write. Capability check on every admin call. Prepared statements, output escaping, OWASP Top 10 review before release.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Hosting</div>
+        <div class="spec-v">Cloudflare + DigitalOcean managed stack. Daily off-site backups to S3. Staging environment for every production site.</div>
+      </div>
+      <div class="spec-row">
+        <div class="spec-k">Handover</div>
+        <div class="spec-v">Git repo, README, CHANGELOG, developer docs, inline PHPDoc. You own the code. If we disappear tomorrow, any competent developer can pick it up.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ENGAGEMENT TYPES -->
+<section class="section" id="engagement-types">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Get a quote</span>
+      <h2>Three ways to scope the work.</h2>
+      <p class="section-sub">Service work is quoted to the project. We scope around your brief, timeline, risk, integrations and the level of support you need.</p>
+    </div>
+
+    <div class="engs">
+      <div class="eng">
+        <div class="eng-eyebrow">Discovery</div>
+        <h3>Scope &amp; spec</h3>
+        <div class="quote-line">Get a quote</div>
+        <div class="quote-note">Best when the brief needs shaping before build starts.</div>
+        <p class="eng-desc">We run workshops, map requirements, draft the technical spec and give you a clear project quote before delivery begins.</p>
+        <ul class="eng-list">
+          <li>Stakeholder &amp; user interviews</li>
+          <li>Data model &amp; integrations map</li>
+          <li>Wireframes for key flows</li>
+          <li>Clear build quote after scoping</li>
+        </ul>
+        <a href="index.html#start" class="eng-cta">Get a quote <span>→</span></a>
+      </div>
+
+      <div class="eng featured">
+        <div class="eng-eyebrow">Project build</div>
+        <h3>Build a thing</h3>
+        <div class="quote-line">Get a quote</div>
+        <div class="quote-note">Quoted per project after the spec is agreed.</div>
+        <p class="eng-desc">Website, plugin, app or the full stack of all three. Scope signed off first, then delivery runs against agreed milestones.</p>
+        <ul class="eng-list">
+          <li>Scope agreed before delivery starts</li>
+          <li>Weekly staging demos</li>
+          <li>30-day post-launch bug warranty</li>
+          <li>Full repo &amp; documentation handover</li>
+        </ul>
+        <a href="index.html#start" class="eng-cta">Get a quote <span>→</span></a>
+      </div>
+
+      <div class="eng">
+        <div class="eng-eyebrow">Ongoing support</div>
+        <h3>Ongoing partner</h3>
+        <div class="quote-line">Get a quote</div>
+        <div class="quote-note">Scoped around monthly workload and response needs.</div>
+        <p class="eng-desc">For teams that need senior engineering on tap. Priority support, a shared backlog, and a named engineer who knows your stack.</p>
+        <ul class="eng-list">
+          <li>Dedicated support capacity</li>
+          <li>Priority email &amp; Slack channel</li>
+          <li>Monthly reporting &amp; roadmap review</li>
+          <li>Flexible support shape by project</li>
+        </ul>
+        <a href="index.html#start" class="eng-cta">Get a quote <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section" id="stack">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Tools of the trade</span>
+      <h2>The stack we actually use.</h2>
+      <p class="section-sub">Not a logo wall. These are the parts we combine to ship websites, products, apps, hosting and growth systems that can be maintained after launch.</p>
+    </div>
+
+    <div class="service-stack">
+      <article class="service-stack-card">
+        <div class="service-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9h8M8 13h5M16 13h.01"/></svg></div>
+        <h3>Website and CMS builds.</h3>
+        <p>Editor-friendly WordPress, WooCommerce and custom PHP builds for content teams, ecommerce, campaign pages and charity platforms.</p>
+        <div class="service-logos"><img src="assets/logos/tech/wordpress.svg" alt="" loading="lazy"><img src="assets/logos/tech/php.svg" alt="" loading="lazy"><img src="assets/logos/tech/woocommerce.svg" alt="" loading="lazy"><span>ACF</span></div>
+      </article>
+      <article class="service-stack-card">
+        <div class="service-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H4z"/><path d="M8 20h8M10 16v4M14 16v4"/><path d="m9 10 2 2 4-4"/></svg></div>
+        <h3>Frontend and app interfaces.</h3>
+        <p>React, Flutter and TypeScript where the project needs an app-like interface, mobile build, dashboard or polished product experience.</p>
+        <div class="service-logos"><img src="assets/logos/tech/react.svg" alt="" loading="lazy"><img src="assets/logos/tech/flutter.svg" alt="" loading="lazy"><img src="assets/logos/tech/typescript.svg" alt="" loading="lazy"><img src="assets/logos/tech/figma.svg" alt="" loading="lazy"></div>
+      </article>
+      <article class="service-stack-card">
+        <div class="service-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a4 4 0 0 0 4 4h9a3 3 0 0 0 .7-5.92A5 5 0 0 0 8.1 9.1 4 4 0 0 0 4 15z"/></svg></div>
+        <h3>Hosting and operations.</h3>
+        <p>Cloudflare, managed hosting, backups, deployment checks and monitoring so the thing keeps working when real traffic arrives.</p>
+        <div class="service-logos"><img src="assets/logos/tech/cloudflare.svg" alt="" loading="lazy"><img src="assets/logos/tech/digitalocean.svg" alt="" loading="lazy"><img src="assets/logos/tech/amazons3.svg" alt="" loading="lazy"><img src="assets/logos/tech/githubactions.svg" alt="" loading="lazy"></div>
+      </article>
+      <article class="service-stack-card">
+        <div class="service-stack-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><rect x="7" y="11" width="3" height="5" rx="1"/><rect x="12" y="8" width="3" height="8" rx="1"/><rect x="17" y="4" width="3" height="12" rx="1"/></svg></div>
+        <h3>Payments and growth.</h3>
+        <p>Donation flows, card payments, Direct Debit, Gift Aid, marketing integrations and analytics wired into the build from the start.</p>
+        <div class="service-logos"><img src="assets/logos/tech/stripe.svg" alt="" loading="lazy"><span>GoCardless</span><img src="assets/gift-aid-uk-logo.svg" alt="" loading="lazy"><img src="assets/logos/tech/googleanalytics.svg" alt="" loading="lazy"></div>
+      </article>
+    </div>
+
+    <div class="delivery-layer">
+      <div class="delivery-copy">
+        <div class="mini">Delivery layer</div>
+        <h3>Designed, built, tested and measured by one team.</h3>
+        <p>Good tools only matter when they are used with discipline. Every build gets a clear technical route, performance pass, accessibility check and analytics setup.</p>
+      </div>
+      <div class="delivery-grid">
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg><b>Scope first</b><span>Stack chosen around the brief.</span></div>
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><path d="M4 4h16v16H4z"/></svg><b>QA pass</b><span>Forms, payments, mobile and access checks.</span></div>
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 5 3.5 7.5 8 8 4.5-.5 8-3 8-8V7l-8-4z"/><path d="m9 12 2 2 4-5"/></svg><b>Secure setup</b><span>Roles, updates, backups and hardening.</span></div>
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><b>Documented</b><span>Handover notes and admin walkthroughs.</span></div>
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Launch plan</b><span>DNS, redirects, monitoring and rollback.</span></div>
+        <div class="delivery-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg><b>Measured</b><span>GA4, events and useful reporting.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED CASE -->
+<section class="section" id="case-featured">
+  <div class="shell">
+    <div class="case-feat">
+      <div class="case-feat-body">
+        <div class="case-feat-eyebrow"><svg class="svg-ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 21 12 12 21 3 12 12 3Z"/></svg> Featured platform build · 2024</div>
+        <h3>Rebuilding a charity's platform, end to end.</h3>
+        <p class="lead">Websites, donation flows, Gift Aid automation and a donor CRM: migrated from a patchwork of plugins to a single, maintainable stack on SkyDonate + our care plan.</p>
+        <div class="case-feat-metrics">
+          <div><div class="cfm-n">+68<span class="u">%</span></div><div class="cfm-l">Annual giving</div></div>
+          <div><div class="cfm-n">420k</div><div class="cfm-l">Gift Aid reclaimed</div></div>
+          <div><div class="cfm-n">0</div><div class="cfm-l">Downtime incidents</div></div>
+          <div><div class="cfm-n">11→4</div><div class="cfm-l">Plugins, consolidated</div></div>
+        </div>
+        <div>
+          <a href="start-a-project.html" class="btn-primary">Start a project <span>→</span></a>
+        </div>
+      </div>
+      <div class="case-feat-visual">
+        <div class="case-quote">
+          <div class="qm">"</div>
+          <blockquote>Sky didn't just rebuild our website. They made giving <em>make sense</em> to our donors, our trustees, and our finance team.</blockquote>
+          <cite>
+            <span class="av">HG</span>
+            <span>
+              <span class="nm">Helen Grainger</span>
+              <span class="ro">Director of Fundraising, GHH</span>
+            </span>
+          </cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES FAQ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>FAQ</span>
+      <h2>The questions every client asks first.</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>How long does a typical project take?</summary>
+        <div class="faq-body"><p>A brochure site: <strong>3–4 weeks</strong>. A custom plugin: <strong>6–10 weeks</strong>. A full charity platform with migration: <strong>10–16 weeks</strong>. We give you a fixed timeline at spec sign-off, with weekly staging demos so nothing lands as a surprise.</p></div>
+      </details>
+      <details>
+        <summary>Do you work with clients outside the UK?</summary>
+        <div class="faq-body"><p>Yes we work UK-wide and have clients across the EU, US and Middle East. We're UK-based (all work done in-house) and we run calls 09:00–18:00 UK time.</p></div>
+      </details>
+      <details>
+        <summary>Who actually writes the code?</summary>
+        <div class="faq-body"><p>Senior in-house engineers. No offshore handoffs, no junior ghost-writers. The person on your scope call is typically the one writing your plugin.</p></div>
+      </details>
+      <details>
+        <summary>What if the scope changes mid-project?</summary>
+        <div class="faq-body"><p>We quote the change as a scoped addendum before we touch it. You sign it off; then we build. No surprise invoices, ever.</p></div>
+      </details>
+      <details>
+        <summary>Do you do design, or just engineering?</summary>
+        <div class="faq-body"><p>Both. Our <a href="#services">UX/UI service</a> covers brand, design systems and UI. Many clients bring their own designer we collaborate fine either way, and we'll tell you honestly when a design won't work on the technology.</p></div>
+      </details>
+      <details>
+        <summary>Do you offer ongoing support after launch?</summary>
+        <div class="faq-body"><p>Yes. Every project includes a <strong>30-day bug warranty</strong> free. After that, clients usually move to a quoted care plan or a retainer for regular improvements.</p></div>
+      </details>
+      <details>
+        <summary>Can we see code samples or references?</summary>
+        <div class="faq-body"><p>Absolutely. We'll share a technical walkthrough of a comparable project on the scope call, and we have references available in charity, healthcare, e-commerce and agency-partner categories.</p></div>
+      </details>
+      <details>
+        <summary>What doesn't Sky Web Design do?</summary>
+        <div class="faq-body"><p>Paid media buying, video production, and social content. If you need those, we'll recommend partners we trust no kick-backs, no awkward bundles.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="d"></span>Engagement</span>
+      <h2>How a project runs, end to end.</h2>
+    </div>
+    <div class="pp">
+      <div class="pp-card">
+        <div class="pp-n">1</div>
+        <h3>Scope call</h3>
+        <p>Free 30 minutes. We tell you honestly whether you need custom code, a licensed plugin, or someone else entirely.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-n">2</div>
+        <h3>Spec &amp; quote</h3>
+        <p>Screens, data model, test plan, clear quote. You sign it off before a line of code is written.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-n">3</div>
+        <h3>Build &amp; demo</h3>
+        <p>Weekly staging demos on a shared Linear board. You see and test every feature before we call it done.</p>
+      </div>
+      <div class="pp-card">
+        <div class="pp-n">4</div>
+        <h3>Ship &amp; support</h3>
+        <p>Production release, 30-day bug warranty, optional care plan for ongoing maintenance and priority fixes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="shell">
+    <div class="cta">
+      <div class="cta-c">
+        <h2>Tell us the job. We'll tell you what's honest.</h2>
+        <p>30-minute scope call. We'll recommend the right service, a licensed plugin, a custom build: or someone else if it's not our wheelhouse.</p>
+        <div class="cta-ctas">
+          <a href="index.html#start" class="cta-btn">Book a scope call <span>→</span></a>
+          <a href="products.html" class="cta-ghost">Browse products</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="index.html" class="foot-logo"><img src="assets/sky-logo-footer.svg" alt="Sky Web Design"></a>
+        <p>UK engineering-led digital agency. Websites, plugins, Flutter apps, SEO and hosting, all under one roof since 2013.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="website-design.html">Web design &amp; build</a></li>
+          <li><a href="custom-plugins.html">Plugin development</a></li>
+          <li><a href="services.html#mobile-apps">Mobile apps</a></li>
+          <li><a href="services.html#seo">SEO &amp; growth</a></li>
+          <li><a href="hosting.html">Hosting</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Products</h5>
+                <ul>
+          <li><a href="skydonate.html">SkyDonate</a></li>
+          <li><a href="sky360.html">Sky360</a></li>
+          <li><a href="sky-gift-claim.html">Sky Gift Claim</a></li>
+          <li><a href="sky-salon-locator.html">Sky Salon Locator</a></li>
+          <li><a href="sky-clinic-booking.html">Sky Clinic Booking</a></li>
+          <li><a href="sky-training-bookings.html">Sky Training Bookings</a></li>
+          <li><a href="sky-prayer-timetable.html">Sky Prayer Timetable</a></li>
+          <li><a href="nursery360.html">Nursery360</a></li>
+          <li><a href="sky-car-rental-quote.html">Sky Car Rental Quote</a></li>
+          <li><a href="products.html">All products</a></li>
+        </ul>
+
+      </div>
+      <div class="foot-col">
+  <h5>Studio</h5>
+  <ul>
+    <li><a href="about.html">About us</a></li>
+    <li><a href="index.html#work">Our work</a></li>
+    <li><a href="start-a-project.html">Contact us</a></li>
+    <li><a href="start-a-project.html">Start a project</a></li>
+    <li><a href="accessibility.html">Accessibility</a></li>
+  </ul>
+</div>
+      <div class="foot-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:into@skywebdesign.co.uk">into@skywebdesign.co.uk</a></li>
+          <li><a href="tel:+447495462515">Phone: 07495 462515</a></li>
+          <li>Address: Sky Web Design, 124 City Rd, London EC1V 2NX</li>
+          <li><a href="start-a-project.html">Start a project &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>&copy; 2013&ndash;2026 Sky Web Design Ltd &middot; Registered in the UK 13848833</div>
+      <div class="legal">
+        <a href="privacy.html">Privacy</a><a href="t-and-cs.html">T&amp;Cs</a><a href="cookies.html">Cookies</a><a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="assets/js/site.js"></script>
+
+<script>
+/* Mega-menu */
+function openMega(drop, btnCx) {
+  const menu = drop.querySelector('.nav-drop-menu');
+  if (!menu) return;
+  const navRow = document.querySelector('.nav-row');
+  const navBottom = navRow ? navRow.getBoundingClientRect().bottom + 14 : 80;
+  const style = menu.getAttribute('style') || '';
+  const mMatch = style.match(/width:\s*(\d+)/);
+  const mw = mMatch ? parseInt(mMatch[1]) : 420;
+  const vw = window.innerWidth;
+  const label = (drop.querySelector('.nav-drop-btn')?.textContent || '').trim();
+  const isServices = label.startsWith('Services');
+  const isHosting = label.startsWith('Hosting');
+  const isProducts = label.startsWith('Products');
+  const dropRect = drop.getBoundingClientRect();
+  let left = isServices ? 70 : (isHosting ? 90 : (isProducts ? 110 : Math.round(dropRect.left - 28)));
+  left = Math.max(12, Math.min(left, vw - mw - 12));
+  const arrowX = isServices ? 78 : Math.max(24, Math.min(Math.round(btnCx - left), mw - 24));
+  menu.style.top = ((isServices || isHosting || isProducts) ? 73.7 : navBottom) + 'px';
+  menu.style.left = left + 'px';
+  const arrow = menu.querySelector('.mega-arrow');
+  if (arrow) arrow.style.left = arrowX + 'px';
+  drop.classList.add('open');
+}
+document.querySelectorAll('.nav-drop-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const drop = btn.closest('.nav-drop');
+    if (!drop) return;
+    const isOpen = drop.classList.contains('open');
+    document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+    if (!isOpen) {
+      const r = btn.getBoundingClientRect();
+      const btnCx = Math.round(r.left + r.width / 2);
+      openMega(drop, btnCx);
+    }
+  });
+});
+document.addEventListener('click', () => {
+  document.querySelectorAll('.nav-drop.open').forEach(d => d.classList.remove('open'));
+});
+</script>
+</body>
+</html>
